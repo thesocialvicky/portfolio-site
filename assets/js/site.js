@@ -124,7 +124,7 @@
     var single = 'main section .hd, main section .band, main section .final > *, main .founder > *, main .proc > *, main .flowwrap > *, main .small.c, main article.cs-hero, main .prose > *, main .blk, main .formcard, main .report, main .two > *, main .wl > *';
     $$(single).forEach(function (el) { if (!el.closest('.hero, .ph-hero')) el.classList.add('rv'); });
     // Card groups: children rise one after another
-    var groups = '.pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks';
+    var groups = '.pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks, .gets, .tsteps, .others, .svgrid, .tchips';
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; io.unobserve(e.target);
