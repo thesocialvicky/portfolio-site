@@ -128,8 +128,8 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; io.unobserve(e.target);
+        e.target.classList.add('in');
         if (e.target.classList.contains('stg')) $$(':scope > .st', e.target).forEach(function (c) { c.classList.add('in'); });
-        else e.target.classList.add('in');
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
     $$(groups).forEach(function (g) {
@@ -143,6 +143,11 @@
       if (el.parentElement && el.parentElement.closest('.rv')) { el.classList.add('in'); return; }
       io.observe(el);
     });
+
+    // Safety net: never leave content hidden
+    var showAll = function () { $$('.rv').forEach(function (el) { el.classList.add('in'); }); };
+    window.addEventListener('beforeprint', showAll);
+    setTimeout(function () { $$('.rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight * 1.5) el.classList.add('in'); }); }, 2500);
 
     // Count-up for headline numbers (keeps Indian digit grouping, ₹, x and decimals)
     var fmtIN = function (n) { var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); return rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last; };
