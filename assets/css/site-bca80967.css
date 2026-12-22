@@ -1282,3 +1282,7 @@ header .mnav nav.mn-main{display:block!important}
  .hchecks span{font-size:11px;line-height:1.3;color:var(--mute)}
 }
 @media (min-width:621px){.fcol::details-content{content-visibility:visible;display:block;height:auto}}
+/* Logo: thesocialvicky growth line */
+.logo .logo-img{display:block;height:30px;width:auto}
+footer .logo .logo-img{height:30px}
+@media (max-width:620px){.logo .logo-img{height:25px}}
