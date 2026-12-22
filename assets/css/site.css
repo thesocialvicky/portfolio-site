@@ -1193,3 +1193,12 @@ header .mnav nav.mn-main{display:block!important}
  .zs-ks{gap:8px}.zs-ks div{padding:10px 10px}.zs-ks b{font-size:17px}.zs-ks span{font-size:11px}
  .zs-lk.btn{width:100%;justify-content:center}
 }
+/* Tools chips on solution pages */
+.tchips{gap:10px;max-width:760px;margin:0 auto}
+.tchips .chip{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;margin:0;border:1px solid var(--line);border-radius:16px;background:#fff;font-weight:600;font-size:15px;line-height:1.2;color:#2B211B;white-space:nowrap;box-shadow:0 1px 0 rgba(30,22,18,.03),0 6px 18px -12px rgba(30,22,18,.18)}
+.tchips .chip img{width:24px;height:24px;flex:none}
+@media (max-width:640px){
+ .tchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .tchips .chip{height:48px;padding:0 10px;gap:8px;font-size:13px;border-radius:13px;white-space:normal}
+ .tchips .chip img{width:20px;height:20px}
+}
