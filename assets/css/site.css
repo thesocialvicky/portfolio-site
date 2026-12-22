@@ -791,3 +791,18 @@ h1,h2{letter-spacing:-.025em}
  .svp.shot .sfloat{position:static;margin:0 14px 14px;width:auto;max-width:none;box-shadow:none;border:1px solid var(--line)}
  .adpost.shotpost .aph img{object-position:42% 0}
 }
+/* phone fit for the service cards (22 Dec) */
+@media (max-width:620px){
+ .b4{grid-template-columns:1fr!important;gap:12px}
+ .b4 .bx{height:auto!important;min-height:0;padding:20px;border-radius:22px}
+ .b4 .bx h3{font-size:17px}.b4 .bx p{font-size:13.5px;max-width:none!important}
+ .bx .mini-page,.bx .mini-chat,.bx .mini-crm{position:static;margin-top:16px}
+ .bx .mini-page{width:100%;max-width:260px}
+ .bx .mini-chat p{font-size:12px}
+ .bx .mini-crm{grid-template-columns:repeat(3,1fr)}
+ .b4 .bx .art{position:static;display:block;width:100%;height:auto;margin-top:14px}
+ .bx.wide{height:auto!important;min-height:0}
+ .bx.big{height:auto!important;padding-bottom:24px}
+ .bx.big .adpost{position:relative;margin:18px 0 0 0;width:auto}
+ .adpost .adret{left:auto;right:10px}
+}
