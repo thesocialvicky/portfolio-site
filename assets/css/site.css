@@ -675,3 +675,4 @@ h1,h2{text-wrap:balance}
 .crumbs [aria-current]{color:var(--ink2)}
 @media (min-width:900px){.bx.wide .hooks{bottom:18px}.bx.wide .hkf{height:196px;width:112px}}
 .proofs b,.stats b,.rc .n b,.kpi b,.mini b{font-variant-numeric:tabular-nums}
+.crumbs a{margin:0}nav.crumbs{display:flex!important}
