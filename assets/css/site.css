@@ -1244,3 +1244,23 @@ header .mnav nav.mn-main{display:block!important}
 .bento .bchips{display:none}
 @media (min-width:621px){.bento .bchips{display:flex;flex-wrap:wrap;gap:6px;padding:14px!important}
  .bento .bchips span{display:inline-block;font-size:12.5px;font-weight:600;color:#3A2C22;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;opacity:1;margin:0}}
+/* Funnel journey v2: numbered timeline */
+.fs-list li{grid-template-columns:44px minmax(190px,1fr) 1.6fr}
+.fs-no{width:40px;height:40px;border-radius:50%;background:#F7EEE6;color:#A06A45;display:grid;place-items:center;font-weight:700;font-size:15px;position:relative;z-index:1}
+.fs-list li.win .fs-no{background:#A06A45;color:#fff}
+.fs-t em{font-style:normal}
+@media (max-width:700px){
+ .fs-list{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible;position:relative}
+ .fs-list:before{content:"";position:absolute;left:19px;top:22px;bottom:30px;width:2px;background:linear-gradient(180deg,#EAD9C9,#A06A45)}
+ .fs-list li{grid-template-columns:40px 1fr;column-gap:14px;row-gap:8px;padding:0 0 22px;border:0;background:transparent;align-items:start}
+ .fs-list li:last-child{padding-bottom:0}
+ .fs-no{width:40px;height:40px;font-size:14px;border:2px solid #fff;box-shadow:0 0 0 1px #EAD9C9}
+ .fs-tx{padding-top:2px}.fs-tx h3{font-size:16px}.fs-tx p{font-size:13px}
+ .fs-tools{grid-column:2;gap:6px;justify-content:flex-start;flex-wrap:wrap}
+ .fs-t{width:32px;height:32px;padding:0;justify-content:center;border-radius:10px;background:#fff}
+ .fs-t em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .fs-t img,.fs-in{width:18px;height:18px}
+ .fs-list li.win{background:transparent;border:0}
+ .fs-list li.win .fs-tx{background:#21160F;border-radius:14px;padding:12px 14px}
+ .fs-list li.win h3{color:#fff}.fs-list li.win p{color:#D9C8B8}
+}
