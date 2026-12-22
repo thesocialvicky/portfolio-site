@@ -1286,3 +1286,17 @@ header .mnav nav.mn-main{display:block!important}
 .logo .logo-img{display:block;height:30px;width:auto}
 footer .logo .logo-img{height:30px}
 @media (max-width:620px){.logo .logo-img{height:25px}}
+/* Header tuned for every screen size */
+header{background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+header .w{min-height:76px;gap:8px}
+.logo .logo-img{height:38px!important}
+header nav a{font-weight:500}
+@media (max-width:980px){header .w{min-height:70px}.logo .logo-img{height:34px!important}}
+@media (max-width:620px){
+ header .w{min-height:62px}
+ .logo .logo-img{height:29px!important}
+ header .btn{min-height:40px;line-height:40px;font-size:13.5px;padding:0 15px;margin-left:6px}
+ header .mbtn{width:42px;height:42px}
+}
+@media (max-width:380px){.logo .logo-img{height:26px!important}}
+footer .logo .logo-img{height:36px!important}
