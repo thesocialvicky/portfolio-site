@@ -35,8 +35,37 @@ body{background:#fff}
 .fc .lg span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#21160F}
 .fc .lg img{width:22px;height:22px}
 @media(max-width:700px){.fc{grid-template-columns:1fr 1fr}.fc div{padding:14px 13px;border-bottom:1px solid #EDE3D9}.fc div:nth-child(2n){border-right:0}.fc div:nth-child(n+3){border-bottom:0}.fc .lg{gap:8px;margin-top:8px}.fc .lg span{font-size:12.5px;gap:5px}.fc .lg img{width:18px;height:18px}.fc .k{font-size:11px}}
+
+/* A2: numbered timeline */
+.t2{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin:0;padding:0}
+.t2:before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:linear-gradient(90deg,#E6D3C2,#A06A45)}
+.t2 li{list-style:none;text-align:center;position:relative;padding:0 6px}
+.t2 .d{width:46px;height:46px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid #E6D3C2;display:grid;place-items:center;font-weight:700;color:#A06A45;position:relative;z-index:1}
+.t2 .d img{width:22px;height:22px}
+.t2 li.win .d{background:#A06A45;border-color:#A06A45;color:#fff}
+.t2 h4{margin:12px 0 0;font-size:15px;color:#21160F}.t2 p{margin:4px 0 0;font-size:12.5px;color:#7A6A5E;line-height:1.4}
+@media(max-width:700px){.t2{grid-template-columns:1fr;max-width:380px;margin:0 auto;row-gap:18px}
+ .t2:before{left:22px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:linear-gradient(180deg,#E6D3C2,#A06A45)}
+ .t2 li{display:grid;grid-template-columns:46px 1fr;column-gap:14px;text-align:left;align-items:center;padding:0}
+ .t2 .d{margin:0;grid-row:span 2}.t2 h4{margin:0;font-size:14.5px}.t2 p{margin:2px 0 0}}
+/* A3: chip chain */
+.t3{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;padding:0}
+.t3 li{list-style:none;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #EDE3D9;border-radius:999px;padding:9px 16px 9px 10px;font-weight:600;font-size:15px;color:#21160F;box-shadow:0 8px 20px -16px rgba(30,22,18,.4)}
+.t3 li img{width:22px;height:22px}.t3 li i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#F7EEE6;display:grid;place-items:center;color:#A06A45;font-size:13px}
+.t3 .ar{list-style:none;border:0;background:none;box-shadow:none;padding:0;color:#C9A888;font-weight:700}
+.t3 li.win{background:#A06A45;border-color:#A06A45;color:#fff}.t3 li.win i{background:#fff;color:#A06A45}
+.t3-s{text-align:center;margin:14px 0 0;font-size:13px;color:#7A6A5E}
+@media(max-width:700px){.t3{gap:6px}.t3 li{font-size:13px;padding:7px 12px 7px 7px;gap:6px}.t3 li img{width:18px;height:18px}.t3 li i{width:22px;height:22px;font-size:11px}}
+/* A4: big-number cards */
+.t4{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;padding:0}
+.t4 li{list-style:none;background:#fff;border:1px solid #EDE3D9;border-radius:18px;padding:16px 16px 18px;position:relative;overflow:hidden}
+.t4 .no{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#F1E4D8}
+.t4 img{position:absolute;right:14px;top:16px;width:22px;height:22px}
+.t4 h4{margin:10px 0 0;font-size:15px;color:#21160F}.t4 p{margin:4px 0 0;font-size:12.5px;color:#7A6A5E;line-height:1.4}
+.t4 li.win{background:linear-gradient(160deg,#B47A52,#8C5A39);border-color:#8C5A39}.t4 li.win .no{color:rgba(255,255,255,.28)}.t4 li.win h4{color:#fff}.t4 li.win p{color:#F3E3D5}
+@media(max-width:700px){.t4{grid-template-columns:1fr 1fr;gap:8px}.t4 li{padding:13px 13px 14px;border-radius:14px}.t4 .no{font-size:32px}.t4 img{width:18px;height:18px;right:12px;top:13px}.t4 h4{font-size:14px;margin-top:6px}.t4 p{font-size:12px}.t4 li.win{grid-column:1/-1}}
 </style></head><body>
-<div class="optwrap" id="a"><p class="optlab">Option A · The whole funnel, one person</p><div class="hx">
+<div class="optwrap" id="a"><p class="optlab">Option A · Stacked card (your pick)</p><div class="hx">
 <p class="hx-l">What I build for you, start to finish</p>
 <ol class="fa">
 <li><span class="ic"><img src="../../assets/img/logos/meta.svg" alt=""></span><h4>The ad</h4><p>Meta and Google, aimed at buyers</p></li>
@@ -46,23 +75,23 @@ body{background:#fff}
 <li class="win"><span class="ic"><b style="color:#E9C9A8">₹</b></span><h4>The sale</h4><p>Traced back to the ad</p></li>
 </ol></div></div>
 
-<div class="optwrap" id="b"><p class="optlab">Option B · Results by industry</p><div class="hx">
-<p class="hx-l">Real results from accounts I run</p>
-<div class="fb">
-<a href="#"><span class="k">Online education</span><span class="n">1,057</span><span class="l">paid bookings</span></a>
-<a href="#"><span class="k">B2B manufacturer</span><span class="n">6,056</span><span class="l">leads at about ₹25</span></a>
-<a href="#"><span class="k">Exam coaching</span><span class="n">10,527</span><span class="l">WhatsApp chats</span></a>
-<a href="#"><span class="k">Agency</span><span class="n">4,818</span><span class="l">leads</span></a>
-<a href="#"><span class="k">Interiors</span><span class="n">3,726</span><span class="l">WhatsApp chats</span></a>
-<a href="#"><span class="k">Real estate</span><span class="n">532</span><span class="l">leads</span></a>
-</div></div></div>
-
-<div class="optwrap" id="c"><p class="optlab">Option C · Where I build it</p><div class="hx">
-<p class="hx-l">The tools behind every funnel</p>
-<div class="fc">
-<div><span class="k">Ads on</span><div class="lg"><span><img src="../../assets/img/logos/meta.svg" alt="">Meta</span><span><img src="../../assets/img/logos/google-ads.svg" alt="">Google</span></div></div>
-<div><span class="k">Replies on</span><div class="lg"><span><img src="../../assets/img/logos/whatsapp.svg" alt="">WhatsApp API</span></div></div>
-<div><span class="k">Follow-up in</span><div class="lg"><span><img src="../../assets/img/logos/gohighlevel.svg" alt="">GoHighLevel</span></div></div>
-<div><span class="k">Stores on</span><div class="lg"><span><img src="../../assets/img/logos/shopify.svg" alt="">Shopify</span></div></div>
-</div></div></div>
-</body></html>
+<div class="optwrap" id="a2"><p class="optlab">Option A2 · Timeline</p><div class="hx">
+<p class="hx-l">What I build for you, start to finish</p><ol class="t2">
+<li><span class="d"><img src="../../assets/img/logos/meta.svg" alt=""></span><h4>The ad</h4><p>Aimed at buyers</p></li>
+<li><span class="d">2</span><h4>The page</h4><p>One page, one action</p></li>
+<li><span class="d"><img src="../../assets/img/logos/whatsapp.svg" alt=""></span><h4>The reply</h4><p>WhatsApp in seconds</p></li>
+<li><span class="d"><img src="../../assets/img/logos/gohighlevel.svg" alt=""></span><h4>The follow-up</h4><p>Every lead in a CRM</p></li>
+<li class="win"><span class="d">₹</span><h4>The sale</h4><p>Traced back to the ad</p></li></ol></div></div><div class="optwrap" id="a3"><p class="optlab">Option A3 · One-line chain</p><div class="hx">
+<p class="hx-l">What I build for you, start to finish</p><ul class="t3">
+<li><img src="../../assets/img/logos/meta.svg" alt="">Ad</li><li class="ar">→</li>
+<li><i>▢</i>Page</li><li class="ar">→</li>
+<li><img src="../../assets/img/logos/whatsapp.svg" alt="">WhatsApp</li><li class="ar">→</li>
+<li><img src="../../assets/img/logos/gohighlevel.svg" alt="">CRM</li><li class="ar">→</li>
+<li class="win"><i>₹</i>Sale</li></ul>
+<p class="t3-s">One person builds and tracks every step.</p></div></div><div class="optwrap" id="a4"><p class="optlab">Option A4 · Numbered cards</p><div class="hx">
+<p class="hx-l">What I build for you, start to finish</p><ol class="t4">
+<li><span class="no">01</span><img src="../../assets/img/logos/meta.svg" alt=""><h4>The ad</h4><p>Meta and Google, aimed at buyers</p></li>
+<li><span class="no">02</span><h4>The page</h4><p>One page, one action</p></li>
+<li><span class="no">03</span><img src="../../assets/img/logos/whatsapp.svg" alt=""><h4>The reply</h4><p>WhatsApp answer in seconds</p></li>
+<li><span class="no">04</span><img src="../../assets/img/logos/gohighlevel.svg" alt=""><h4>The follow-up</h4><p>Every lead tracked in a CRM</p></li>
+<li class="win"><span class="no">05</span><h4>The sale</h4><p>Traced back to the ad, so you know what to spend more on</p></li></ol></div></div></body></html>
