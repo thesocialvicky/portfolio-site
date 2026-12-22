@@ -13,15 +13,33 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   // ---- mobile menu -------------------------------------------------------------
-  var mbtn = $('.mbtn'), mnav = $('#mnav');
+  var mbtn = $('.mbtn'), mnav = $('#mnav'), hdr = $('header'), root = document.documentElement, mnTimer;
+  function menuOpen() { return mbtn && mbtn.getAttribute('aria-expanded') === 'true'; }
+  function setMenu(open) {
+    if (!mbtn || !mnav) return;
+    clearTimeout(mnTimer);
+    mbtn.setAttribute('aria-expanded', String(open));
+    mbtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    root.classList.toggle('mn-lock', open);
+    if (open) {
+      if (hdr) root.style.setProperty('--hh', Math.round(hdr.getBoundingClientRect().bottom) + 'px');
+      mnav.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { mnav.classList.add('open'); }); });
+    } else {
+      mnav.classList.remove('open');
+      mnTimer = setTimeout(function () { mnav.hidden = true; }, 230);
+    }
+  }
   if (mbtn && mnav) {
-    mbtn.addEventListener('click', function () {
-      var open = mbtn.getAttribute('aria-expanded') === 'true';
-      mbtn.setAttribute('aria-expanded', String(!open));
-      mbtn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-      mnav.hidden = open;
-    });
-    $$('a', mnav).forEach(function (a) { a.addEventListener('click', function () { mnav.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); }); });
+    mbtn.addEventListener('click', function () { setMenu(!menuOpen()); });
+    $$('a', mnav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen()) { setMenu(false); mbtn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980 && menuOpen()) setMenu(false); });
+  }
+
+  // ---- footer groups fold on phones ----------------------------------------------
+  if (window.matchMedia && window.matchMedia('(max-width:620px)').matches) {
+    $$('details.fcol').forEach(function (d) { d.open = false; });
   }
 
   // ---- WhatsApp links ------------------------------------------------------------
