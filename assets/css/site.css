@@ -1241,3 +1241,6 @@ header .mnav nav.mn-main{display:block!important}
  .bento .bx.wide p{margin-bottom:0!important}
 }
 @media (min-width:621px) and (max-width:980px){.bento{grid-template-columns:1fr 1fr!important}}
+.bento .bchips{display:none}
+@media (min-width:621px){.bento .bchips{display:flex;flex-wrap:wrap;gap:6px;padding:14px!important}
+ .bento .bchips span{display:inline-block;font-size:12.5px;font-weight:600;color:#3A2C22;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;opacity:1;margin:0}}
