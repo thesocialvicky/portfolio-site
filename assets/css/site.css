@@ -891,3 +891,22 @@ h1,h2{letter-spacing:-.025em}
  .svshots{grid-template-columns:1fr}.svshots .sx{overflow-x:auto}.svshots img{width:760px;max-width:none}.swipe-m{display:inline}
 }
 .svhero.t-dark .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid #6b5546!important}.svhero.t-dark .btn.lg:not(.ghost){background:#F2C9A5!important;color:#2B1D15!important}
+/* phone overflow fix: grid items must be allowed to shrink below their content */
+.svshots,.shots{grid-template-columns:minmax(0,1fr)}
+@media (min-width:621px){.svshots{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}}
+.svshots>*,.shots>*,.svh>*,.svv,.vd,.bento>*,.b4>*{min-width:0}
+.svshots figcaption,.shots figcaption{overflow-wrap:anywhere}
+@media (max-width:620px){
+ .svshots figure{padding:8px}.svshots .sx{max-width:100%}
+ .svshots img{width:640px}.shots img{width:680px}
+}
+html{overflow-x:clip}
+/* checklist form: optional row must not take the quiz .opt look */
+.lm .row2.opt{display:grid;border:0;padding:0;min-height:0;margin:0 0 12px;cursor:auto;background:none;align-items:stretch;font-size:inherit}
+.lm .row2.opt input{width:auto;height:52px;accent-color:auto;flex:initial}
+.lm .row2.opt:has(input:checked){background:none}
+.lmf input.f{width:100%;min-width:0;box-sizing:border-box}
+@media (max-width:620px){.lm .row2.opt{display:none}}
+/* empty image slot must not force width */
+.slot{min-width:0;max-width:100%}
+@media (max-width:620px){.slot{min-height:0}}
