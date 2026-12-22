@@ -627,3 +627,11 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 }
 @media (max-width:380px){.hero h1{font-size:29px}}
 h1,h2{text-wrap:balance}
+/* creative wall: real photos */
+.cr{margin:0;background:#fff}
+.cr .im{height:auto;aspect-ratio:3/4;background:#f1ece6}
+.cr .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cr:hover .im img{transform:scale(1.04)}
+.cr .im span{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cr figcaption{padding:11px 12px 13px;font-size:13px;line-height:1.35;font-weight:600;color:var(--ink,#1e1612)}
+@media (prefers-reduced-motion:reduce){.cr .im img{transition:none}.cr:hover .im img{transform:none}}
