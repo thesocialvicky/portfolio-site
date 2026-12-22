@@ -107,14 +107,84 @@
     });
   }
 
-  // Scroll reveal: elements with .rv fade and rise in once.
-  var rv = document.querySelectorAll('.rv');
-  if (rv.length) {
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      rv.forEach(function (el) { io.observe(el); });
-    } else { rv.forEach(function (el) { el.classList.add('in'); }); }
-  }
+  // ---- motion: entrance, scroll reveal, stagger, count-up, gentle parallax -------
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canIO = 'IntersectionObserver' in window;
+  var root = document.documentElement;
+  if (reduce || !canIO) {
+    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+  } else try {
+    root.classList.add('mo');
+    // Hero: staggered entrance on load
+    $$('.hero .w > *, .ph-hero .w > *').forEach(function (el, i) { el.classList.add('hin'); el.style.setProperty('--i', i); });
+    var stage = $('.hero .stage'); if (stage) { stage.classList.add('hin', 'stagein'); stage.style.setProperty('--i', 5); }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('ready'); }); });
+
+    // Section reveal targets: headings, bands and single blocks
+    var single = 'main section .hd, main section .band, main section .final > *, main .founder > *, main .proc > *, main .flowwrap > *, main .small.c, main article.cs-hero, main .prose > *, main .blk, main .formcard, main .report, main .two > *, main .wl > *';
+    $$(single).forEach(function (el) { if (!el.closest('.hero, .ph-hero')) el.classList.add('rv'); });
+    // Card groups: children rise one after another
+    var groups = '.pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks';
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        if (e.target.classList.contains('stg')) $$(':scope > .st', e.target).forEach(function (c) { c.classList.add('in'); });
+        else e.target.classList.add('in');
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    $$(groups).forEach(function (g) {
+      if (g.closest('.hero, .ph-hero') || g.classList.contains('stg')) return;
+      g.classList.add('stg');
+      $$(':scope > *', g).forEach(function (c, i) { c.classList.add('rv', 'st'); c.style.setProperty('--i', Math.min(i, 6)); });
+      io.observe(g);
+    });
+    $$('.rv').forEach(function (el) {
+      if (el.classList.contains('st')) return;
+      if (el.parentElement && el.parentElement.closest('.rv')) { el.classList.add('in'); return; }
+      io.observe(el);
+    });
+
+    // Count-up for headline numbers (keeps Indian digit grouping, ₹, x and decimals)
+    var fmtIN = function (n) { var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); return rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last; };
+    var counters = $$('.proofs b, .stats b, .rc .n b, .kpi b, .mini b');
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, txt = el.textContent.trim(), m = txt.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/);
+        if (!m) return;
+        var pre = m[1], num = m[2], post = m[3], dec = (num.split('.')[1] || '').length, target = parseFloat(num.replace(/,/g, ''));
+        if (!(target > 0)) return;
+        el.style.minWidth = el.offsetWidth + 'px'; el.style.display = el.style.display || 'inline-block';
+        var t0 = null, dur = target > 1000 ? 1600 : 1100;
+        var step = function (t) {
+          if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4), v = target * k;
+          var out = dec ? v.toFixed(dec) : fmtIN(Math.round(v));
+          el.textContent = pre + out + post;
+          if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+
+    // Gentle parallax on the hero phones and float cards
+    var screens = $('.hero .screens'), fls = $$('.hero .fl'), ticking = false;
+    if (screens && window.innerWidth > 620) {
+      var onScroll = function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          var y = Math.min(window.scrollY, 900);
+          screens.style.transform = 'translate3d(0,' + (y * -0.06).toFixed(1) + 'px,0)';
+          fls.forEach(function (f, i) { f.style.transform = 'translate3d(0,' + (y * (i ? -0.14 : -0.1)).toFixed(1) + 'px,0)'; });
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // Thin reading progress line under the header
+    var bar2 = document.createElement('div'); bar2.className = 'sprog'; bar2.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar2);
+    var prog = function () { var h = document.documentElement.scrollHeight - window.innerHeight; bar2.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')'; };
+    window.addEventListener('scroll', prog, { passive: true }); prog();
+  } catch (err) { root.classList.remove('mo'); $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 })();
