@@ -1287,7 +1287,7 @@ header .mnav nav.mn-main{display:block!important}
 footer .logo .logo-img{height:30px}
 @media (max-width:620px){.logo .logo-img{height:25px}}
 /* Header tuned for every screen size */
-header{background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+header{background:#fff}
 header .w{min-height:76px;gap:8px}
 .logo .logo-img{height:38px!important}
 header nav a{font-weight:500}
