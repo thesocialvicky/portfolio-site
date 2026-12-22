@@ -755,3 +755,24 @@ h1,h2{letter-spacing:-.025em}
  .gets{grid-template-columns:1fr}.gi,.gi:nth-child(2n){padding:22px 0;border-left:0!important;padding-left:0!important}.tsteps,.others,.svgrid{grid-template-columns:1fr}.pnote{padding:24px}}
 .bx:has(.mini-page) > p{max-width:calc(100% - 172px)}
 @media (max-width:620px){.bx:has(.mini-page) > p{max-width:calc(100% - 140px)}}
+/* no Flow photos (22 Dec): real Ads Manager screenshots and clean text cards */
+.svh.solo{grid-template-columns:1fr}.svh.solo .svt{max-width:780px}
+.svp.shot{aspect-ratio:auto;background:#fff;border-radius:22px;box-shadow:var(--sh2);padding:0 0 14px;overflow:visible}
+.svp.shot .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);border-radius:22px 22px 0 0;background:#FBF7F3}
+.svp.shot .bar i{width:9px;height:9px;border-radius:50%;background:#E5D7CB}
+.svp.shot .bar span{margin-left:10px;font-size:12px;font-weight:600;color:var(--mute)}
+.svp.shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:0 0}
+.svp.shot figcaption{font-size:12px;color:var(--mute);padding:10px 16px 0}
+.svp.shot .sfloat{bottom:-28px}
+.svcard.nop .sb{padding:30px 28px 28px;display:flex;flex-direction:column;height:100%}
+.svcard.nop .sst{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.svcard.nop .sst b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.svcard.nop .sst span{font-size:13px;color:var(--mute)}
+.svcard.nop .more{margin-top:auto;padding-top:14px}
+.shotimg{object-fit:cover;object-position:0 0;background:#fff}
+.adpost.shotpost .aph{background:#fff}
+.mini-page.nophoto .mp-b small{display:block;font-size:9px;letter-spacing:.08em;color:var(--mute);margin-bottom:4px}
+.mini-page.nophoto{bottom:14px}
+.adline{background:#FBF1E7;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.adline small{font-size:10px;color:var(--mute)}.adline b{font-size:14px}.adline span{align-self:flex-start;margin-top:6px;background:var(--btn);color:#fff;font-size:11px;font-weight:600;border-radius:8px;padding:4px 10px}
+@media (max-width:900px){.svp.shot{margin-top:10px}}
