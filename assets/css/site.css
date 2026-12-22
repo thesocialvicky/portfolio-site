@@ -1092,3 +1092,35 @@ header .mnav nav.mn-main{display:block!important}
  .shots .crop1 img{width:100%!important;max-width:100%;border:1px solid var(--line);border-radius:12px}
  .shots .crop1 figcaption::after{content:none}
 }
+/* ---- 22 Dec: phones show less text: a clear title, a line or two, one visual ---- */
+@media (max-width:620px){
+ main .hd .eb,main .hd .sub,main .hd>p:not(.h-keep){display:none!important}
+ main .hd h2{margin-bottom:0}
+ main section{padding-top:52px;padding-bottom:52px}
+ /* home */
+ .hero .sub{font-size:15.5px}
+ .pillars .pl>ul,.pillars .pl>.n{display:none!important}
+ .who .wr>p:not(.wp){display:none}
+ .founder p:nth-of-type(n+3),.founder .tags,.founder .sig{display:none!important}
+ .vs .it span{display:none!important}.vs .it{padding:8px 0}
+ .vs .us{display:none!important}
+ .proc .ps p,.proc .acover{display:none!important}
+ .proc>div>p.sub{display:none!important}
+ .lm .sub{display:none}
+ #blog{display:none!important}
+ .final .guar,.final .s{display:none!important}
+ .stats+p.small{display:none}
+ /* solution pages */
+ .svhero .ticks{display:none!important}
+ .gets .gi p{display:none!important}.gets .gi{padding-top:14px!important;padding-bottom:14px!important}
+ .tsteps li p{display:none!important}
+ .proofcard .sub{display:none}
+ /* case pages */
+ .two p,.wl li{font-size:14.5px}
+}
+/* ---- motion: minimal and calm ---- */
+.mo .hin{transform:translate3d(0,12px,0)!important;filter:none!important;transition:opacity .7s cubic-bezier(.25,.8,.25,1),transform .7s cubic-bezier(.25,.8,.25,1)!important;transition-delay:calc(var(--i,0)*60ms + 40ms)!important}
+.mo .rv{transform:translate3d(0,14px,0);transition:opacity .7s cubic-bezier(.25,.8,.25,1),transform .7s cubic-bezier(.25,.8,.25,1)}
+.mo .rv.st{transition-delay:calc(var(--i,0)*55ms)}
+.mo .rv.in{transform:none}
+.sprog{display:none!important}
