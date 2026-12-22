@@ -890,3 +890,4 @@ h1,h2{letter-spacing:-.025em}
  .gets.g-list{grid-template-columns:1fr}
  .svshots{grid-template-columns:1fr}.svshots .sx{overflow-x:auto}.svshots img{width:760px;max-width:none}.swipe-m{display:inline}
 }
+.svhero.t-dark .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid #6b5546!important}.svhero.t-dark .btn.lg:not(.ghost){background:#F2C9A5!important;color:#2B1D15!important}
