@@ -753,3 +753,5 @@ h1,h2{letter-spacing:-.025em}
 @media (max-width:1000px){.svh{grid-template-columns:1fr;gap:40px}.svp{max-width:520px;aspect-ratio:4/4.4}.sfloat{left:16px}.svh h1{font-size:44px}.gets{grid-template-columns:1fr 1fr}.gi:not(:nth-child(3n+1)){padding-left:0;border-left:0}.gi:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}.tsteps{grid-template-columns:1fr 1fr}.others,.svgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.svhero{padding-bottom:40px}.svh h1{font-size:33px;line-height:1.1}.svh .sub{font-size:16.5px}.svh .ctas .btn{width:100%;text-align:center}.svp{aspect-ratio:4/4.6;border-radius:24px}.svp > img{border-radius:24px}.sfloat{left:12px;right:auto;bottom:14px;min-width:0;max-width:220px;padding:12px 14px}.sfloat b{font-size:24px}
  .gets{grid-template-columns:1fr}.gi,.gi:nth-child(2n){padding:22px 0;border-left:0!important;padding-left:0!important}.tsteps,.others,.svgrid{grid-template-columns:1fr}.pnote{padding:24px}}
+.bx:has(.mini-page) > p{max-width:calc(100% - 172px)}
+@media (max-width:620px){.bx:has(.mini-page) > p{max-width:calc(100% - 140px)}}
