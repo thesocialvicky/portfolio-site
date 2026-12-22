@@ -1202,3 +1202,28 @@ header .mnav nav.mn-main{display:block!important}
  .tchips .chip{height:48px;padding:0 10px;gap:8px;font-size:13px;border-radius:13px;white-space:normal}
  .tchips .chip img{width:20px;height:20px}
 }
+/* Hero: funnel steps (replaces the sliding screenshots) */
+.fsteps{max-width:920px;margin:44px auto 0;padding:0 20px}
+.fs-l{text-align:center;color:#7A6A5E;font-size:15px;margin:0 0 16px}
+.fs-list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #EDE3D9;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -40px rgba(30,22,18,.45)}
+.fs-list li{display:grid;grid-template-columns:44px minmax(170px,1fr) 1.7fr;align-items:center;column-gap:18px;padding:16px 22px;border-top:1px solid #EFE6DD;text-align:left}
+.fs-list li:first-child{border-top:0}
+.fs-ic{width:44px;height:44px;border-radius:13px;background:#F7EEE6;display:grid;place-items:center}
+.fs-ic img{width:22px;height:22px}.fs-ic b{font-size:20px;color:#E9C9A8}
+.fs-tx h3{margin:0;font-size:16px;line-height:1.25;color:#21160F;letter-spacing:-.01em}
+.fs-tx p{margin:3px 0 0;font-size:13.5px;line-height:1.4;color:#7A6A5E}
+.fs-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fs-t{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 8px;border:1px solid #EDE3D9;border-radius:999px;background:#FCF8F4;font-size:12.5px;font-weight:600;color:#3A2C22;white-space:nowrap}
+.fs-t img{width:16px;height:16px}
+.fs-in{font-style:normal;width:16px;height:16px;border-radius:5px;background:#A06A45;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.fs-list li.win{background:#21160F;border-top-color:#21160F;grid-template-columns:44px 1fr}
+.fs-list li.win .fs-ic{background:#3A2A20}.fs-list li.win h3{color:#fff}.fs-list li.win p{color:#D9C8B8}
+@media (max-width:700px){
+ .fsteps{margin-top:30px;padding:0 16px}.fs-l{font-size:14px;margin-bottom:12px}
+ .fs-list{border-radius:18px}
+ .fs-list li{grid-template-columns:40px 1fr;column-gap:12px;row-gap:10px;padding:14px 14px}
+ .fs-ic{width:40px;height:40px;border-radius:12px}.fs-ic img{width:20px;height:20px}
+ .fs-tx h3{font-size:15px}.fs-tx p{font-size:12.5px;margin-top:2px}
+ .fs-tools{grid-column:1/-1;justify-content:flex-start;gap:5px}
+ .fs-t{height:26px;font-size:11.5px;padding:0 9px 0 6px;gap:5px}.fs-t img,.fs-in{width:14px;height:14px}
+}
