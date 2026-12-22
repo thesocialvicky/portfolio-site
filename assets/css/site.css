@@ -1227,3 +1227,17 @@ header .mnav nav.mn-main{display:block!important}
  .fs-tools{grid-column:1/-1;justify-content:flex-start;gap:5px}
  .fs-t{height:26px;font-size:11.5px;padding:0 9px 0 6px;gap:5px}.fs-t img,.fs-in{width:14px;height:14px}
 }
+/* Solutions on laptop and tablet: six even cards, nothing clipped */
+@media (min-width:621px){
+ .bento{grid-template-columns:repeat(3,1fr)!important;gap:16px!important;align-items:stretch}
+ .bento .b4{display:contents!important}
+ .bento .bx,#services .bento .bx.wide{height:auto!important;min-height:0!important;margin:0!important;display:flex;flex-direction:column;padding:26px 26px 24px!important;border-radius:22px!important;background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;overflow:hidden}
+ .bento .bx.dk p,.bento .bx p{color:var(--ink2)!important;max-width:none!important}
+ .bento .bx h3{font-size:19px!important;line-height:1.25}
+ .bento .bx>svg,.bento .bx .art,.bento .bx .hooks,.bento .bx .adpost{display:none!important}
+ .bento .rstat,.bento .bx.dk .rstat{margin-top:auto;padding-top:18px;padding:16px 18px;background:#FCF8F4!important;border:1px solid var(--line)!important;color:var(--ink)}
+ .bento .bx p+.rstat{margin-top:auto}
+ .bento .bx>p{margin-bottom:18px!important}
+ .bento .bx.wide p{margin-bottom:0!important}
+}
+@media (min-width:621px) and (max-width:980px){.bento{grid-template-columns:1fr 1fr!important}}
