@@ -4,13 +4,13 @@
 
 - What he does: Meta Ads and Google Ads; landing pages; WhatsApp API and AI agents; CRM set-up in GoHighLevel and automation with Pabbly Connect; email automation; AI video ads with tools such as Higgsfield, Kling and ElevenLabs.
 - Industries: Ecommerce and D2C, online education and coaching, B2B and manufacturing, real estate, interiors and home services.
-- Results: More than ₹3 crore of ad spend managed, on funnels returning about 5 to 6x (his own totals across client and own accounts). Online education: 1,057 paid bookings and a 3.22x return across two accounts. Exam coaching: 10,527 WhatsApp chats. HPL sheet manufacturer: 6,056 leads and 2,318 WhatsApp chats.
+- Results: More than ₹3 crore of ad spend managed, on funnels returning about 5 to 6x (his own totals across client and own accounts). Online education: 1,057 paid bookings and a 3.22x return across two accounts. Exam coaching: 10,527 WhatsApp chats. B2B manufacturer: 6,056 leads and 2,318 WhatsApp chats.
 - Cities: Raipur (home), plus Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad, mostly online.
 
 ## Case studies
 - [1,057 paid bookings and a 3.22x return for an online education company](case-studies/online-education-funnel/)
 - [A ₹199 front end and a ₹4,800 back end: ₹61.8L of ad spend for one education business](case-studies/edtech-low-ticket-funnel/)
-- [6,056 leads and 2,318 WhatsApp chats for an exterior HPL sheet maker](case-studies/hpl-sheet-manufacturer/)
+- [6,056 leads and 2,318 WhatsApp chats for a B2B manufacturer](case-studies/b2b-manufacturer/)
 - [4,818 leads for my own agency, and what didn’t sell](case-studies/digital-agency-leads/)
 - [532 luxury property leads in Delhi NCR as ad costs rose](case-studies/luxury-real-estate-delhi-ncr/)
 - [10,527 WhatsApp chats for an exam coaching institute](case-studies/exam-coaching-whatsapp/)
