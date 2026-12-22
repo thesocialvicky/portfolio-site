@@ -41,6 +41,11 @@
   if (window.matchMedia && window.matchMedia('(max-width:620px)').matches) {
     $$('details.fcol').forEach(function (d) { d.open = false; });
   }
+  if (window.matchMedia) {
+    var _fm = window.matchMedia('(min-width:621px)');
+    var _fo = function () { if (_fm.matches) $$('details.fcol').forEach(function (d) { d.open = true; }); };
+    if (_fm.addEventListener) _fm.addEventListener('change', _fo); else if (_fm.addListener) _fm.addListener(_fo);
+  }
 
   // ---- WhatsApp links ------------------------------------------------------------
   if (CONFIG.whatsapp) {
