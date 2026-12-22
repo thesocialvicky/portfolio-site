@@ -993,3 +993,64 @@ html.mn-lock{overflow:hidden}html.mn-lock .bar{display:none}
  .bento .bx h3 a::after{content:"";position:absolute;inset:0}
  .bento .bx p{grid-column:2;font-size:14px!important;line-height:1.45;margin:3px 0 0!important;color:var(--mute)!important;max-width:none!important}
 }
+
+/* ---- hero, calmer: one line, one headline, one button ---- */
+.hero .heb{font-size:14px;font-weight:600;color:var(--br);margin:0 0 18px}
+.hero h1 .hl{color:var(--br)}
+.hero .ctas .btn.ghost{display:none}
+.hchecks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:26px 0 0;padding:0;font-size:14px;font-weight:500;color:var(--ink2)}
+.hchecks li{display:flex;align-items:center;gap:8px}
+.hchecks li::before{content:"";width:16px;height:16px;border-radius:50%;background:#E9F5EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232F7A4F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.sstrip{margin-top:40px}
+.sst-l{text-align:center;font-size:13px;color:var(--mute);margin:0 0 12px;padding:0 16px}
+.sstrip .mq-t{animation-duration:80s}
+.sstrip li{flex:none}
+.sstrip img{display:block;width:360px;height:208px;object-fit:cover;object-position:0 0;border-radius:14px;border:1px solid var(--line);background:#fff}
+/* ---- who I work with: plain rows ---- */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:34px}
+.who .wr{padding:26px 28px 26px 0}
+.who .wr+.wr{padding-left:28px;border-left:1px solid var(--line)}
+.who .wk{font-size:12.5px;font-weight:600;color:var(--br)}
+.who h3{font-size:21px;line-height:1.25;margin:8px 0 8px}
+.who p{color:var(--ink2);font-size:15px;margin:0}
+.who .wp{margin-top:14px;font-size:14px;font-weight:600;color:var(--ink)}
+/* ---- audit cover list ---- */
+.acover{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;align-self:start}
+.acover b{display:block;font-size:17px;margin-bottom:10px}
+.acover ul{margin:0;padding:0;list-style:none}
+.acover li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+/* ---- real numbers inside solution cards ---- */
+.rstat{margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.bx.dk .rstat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.rstat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.rstat span{display:block;font-size:13.5px;opacity:.8;margin-top:4px}
+.rstat small{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;color:var(--ok);background:#E9F5EE;border-radius:999px;padding:3px 9px}
+.tl{font-weight:600}
+.svcard .tl{display:block;font-size:12.5px;color:var(--br);margin-bottom:6px}
+.svcard .sst{margin-top:14px}
+/* ---- founder placeholder: quiet ---- */
+.portrait.quiet{background:#F8EFE6!important;border:0!important}
+.portrait.quiet .mono{opacity:.55}
+@media (max-width:1000px){.who{grid-template-columns:1fr}.who .wr,.who .wr+.wr{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
+@media (max-width:620px){
+ .hero .heb{font-size:12.5px;margin-bottom:14px}
+ .hchecks{flex-direction:column;align-items:flex-start;gap:10px;max-width:300px;margin:22px auto 0;font-size:14px}
+ .sstrip{margin-top:28px}.sstrip img{width:260px;height:150px}
+ .who h3{font-size:19px}
+ .acover{padding:20px 18px;margin-top:18px}
+}
+/* ---- service heroes: real numbers or a plain list ---- */
+.vd.pp{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 26px 22px;box-shadow:0 24px 60px -36px rgba(30,22,18,.3)}
+.pp .vtag{margin-bottom:14px}
+.pp-r{padding:14px 0;border-top:1px solid var(--line)}
+.pp-r:first-child{border-top:0;padding-top:4px}
+.pp-r b{display:block;font-size:32px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.pp-r span{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
+.pp-n{font-size:13px;color:var(--mute);margin:10px 0 0}
+.pp-t{display:block;font-size:19px;margin:2px 0 10px}
+.pp-u{list-style:none;margin:0;padding:0}
+.pp-u li{position:relative;padding:12px 0 12px 28px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.pp-u li::before{content:"";position:absolute;left:0;top:15px;width:16px;height:16px;border-radius:50%;background:#E9F5EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232F7A4F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.svhero:not(.t-dark) .vd.pp{color:var(--ink)}
+@media (max-width:620px){.vd.pp{padding:20px 18px 16px;border-radius:20px}.pp-r b{font-size:27px}}
+.acover.wide{max-width:720px;margin:0 auto}

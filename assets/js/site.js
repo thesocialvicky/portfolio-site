@@ -169,7 +169,7 @@
 
     // Count-up for headline numbers (keeps Indian digit grouping, ₹, x and decimals)
     var fmtIN = function (n) { var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); return rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last; };
-    var counters = $$('.proofs b, .stats b, .rc .n b, .kpi b, .mini b');
+    var counters = [];
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; cio.unobserve(e.target);
