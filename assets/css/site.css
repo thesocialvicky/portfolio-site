@@ -777,3 +777,17 @@ h1,h2{letter-spacing:-.025em}
 .adline small{font-size:10px;color:var(--mute)}.adline b{font-size:14px}.adline span{align-self:flex-start;margin-top:6px;background:var(--btn);color:#fff;font-size:11px;font-weight:600;border-radius:8px;padding:4px 10px}
 @media (max-width:900px){.svp.shot{margin-top:10px}}
 .svp.shot .sfloat{left:auto;right:-22px;bottom:-56px}.svp.shot{margin-bottom:56px}@media (max-width:620px){.svp.shot .sfloat{right:10px}}
+.ph .pmeta{font-size:10.5px;color:var(--mute);margin:4px 0 8px}
+.ph .pfeat{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+.ph .pfeat li{font-size:10.5px;background:#FBF1E7;border-radius:8px;padding:6px 8px}
+.svp.shot .swipe{display:none}
+@media (max-width:620px){
+ .svp.shot{margin:8px 0 0;padding-bottom:0;border-radius:18px}
+ .svp.shot .bar{border-radius:18px 18px 0 0}
+ .svp.shot .sx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .svp.shot .sx img{width:760px;max-width:none;max-height:none;height:auto}
+ .svp.shot figcaption{padding:10px 14px 12px}
+ .svp.shot .swipe{display:inline}
+ .svp.shot .sfloat{position:static;margin:0 14px 14px;width:auto;max-width:none;box-shadow:none;border:1px solid var(--line)}
+ .adpost.shotpost .aph img{object-position:42% 0}
+}
