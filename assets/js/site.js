@@ -154,7 +154,6 @@
         if (!m) return;
         var pre = m[1], num = m[2], post = m[3], dec = (num.split('.')[1] || '').length, target = parseFloat(num.replace(/,/g, ''));
         if (!(target > 0)) return;
-        el.style.minWidth = el.offsetWidth + 'px'; el.style.display = el.style.display || 'inline-block';
         var t0 = null, dur = target > 1000 ? 1600 : 1100;
         var step = function (t) {
           if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4), v = target * k;
