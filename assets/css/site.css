@@ -1066,3 +1066,29 @@ html.mn-lock{overflow:hidden}html.mn-lock .bar{display:none}
  #services .bx p{grid-column:2;font-size:0!important;margin:4px 0 0!important;line-height:1.3;max-width:none!important}
  #services .bx p .tl{font-size:13.5px;font-weight:600;color:var(--br)}
 }
+
+/* phone menu: the global 'header nav{display:none}' must not hide it */
+header .mnav nav.mn-main{display:block!important}
+/* ---- one proof card per service page ---- */
+.proofcard{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.pc-n{margin:18px 0 6px}.pc-n b{display:block;font-size:56px;letter-spacing:-.03em;line-height:1}.pc-n span{display:block;font-size:15px;color:var(--ink2);margin-top:6px}
+.proofcard .sub{font-size:14px;margin-top:12px}
+.proofcard .lnk{display:inline-block;margin-top:14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mk)}
+.pc-i{margin:0;background:#fff;border-radius:20px;padding:10px;box-shadow:0 24px 60px -36px rgba(30,22,18,.35);transform:rotate(-1.2deg)}
+.pc-i img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+/* ---- case pages: one cropped proof, the rest folded ---- */
+.crop1 img{max-width:760px}
+.crop1 figcaption a{color:var(--ink);font-weight:600}
+.moreshots{margin-top:22px;border-top:1px solid var(--line);padding-top:6px}
+.moreshots>summary{cursor:pointer;list-style:none;font-weight:600;padding:12px 0;color:var(--ink)}
+.moreshots>summary::-webkit-details-marker{display:none}
+.moreshots>summary::after{content:" +";color:var(--br)}
+.moreshots[open]>summary::after{content:" –"}
+.msx{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){.proofcard{grid-template-columns:1fr;gap:22px}.pc-i{transform:none}}
+@media (max-width:620px){
+ .pc-n b{font-size:44px}
+ .shots .crop1 a{overflow:visible;border:0}
+ .shots .crop1 img{width:100%!important;max-width:100%;border:1px solid var(--line);border-radius:12px}
+ .shots .crop1 figcaption::after{content:none}
+}
