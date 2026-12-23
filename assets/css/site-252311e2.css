@@ -1325,3 +1325,84 @@ footer .logo .logo-img{height:36px!important}
 .meta-row a{color:var(--brd);font-weight:600}
 @media(min-width:981px){.fgrid{grid-template-columns:1.3fr repeat(5,1fr);gap:28px}}
 @media(max-width:620px){.csc .fimg{margin:-22px -22px 16px;border-radius:20px 20px 0 0}.fhero{margin-top:22px;border-radius:18px}}
+
+/* ===== Solution pages v3 (23 Dec): one clean skeleton, each page with its own tint and layout ===== */
+.sp{--tw:#FBF3EA}
+.sp-warm{--tw:#FBF1E7}.sp-cool{--tw:#EEF3F9}.sp-sand{--tw:#F6F1E8}.sp-mint{--tw:#EDF6F0}
+.sp-slate{--tw:#F0F2F6}.sp-rose{--tw:#FAEFEE}.sp-lilac{--tw:#F3F0F8}
+.sp .sp-hero{background:linear-gradient(180deg,var(--tw) 0%,#fff 100%);color:var(--ink)}
+.sp section.sp-sec{padding:96px 0;background:#fff}
+.sp section.sp-sec.alt{background:linear-gradient(180deg,#fff 0%,var(--tw) 18%,var(--tw) 82%,#fff 100%)}
+.sph{max-width:660px;margin:0 0 40px}
+.sph .eb{display:block}
+.sph h2{font-size:40px;line-height:1.12;letter-spacing:-.03em;margin:10px 0 0}
+.sph p{margin-top:12px;color:var(--ink2);font-size:17px;line-height:1.6}
+/* who it's for + problem / fix */
+.sp-fit{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.sp-fit .sph{margin-bottom:24px}
+.sp-for{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sp-for li{display:flex;gap:12px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:500;font-size:15.5px;line-height:1.4}
+.sp-for li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--br);flex:none}
+.sp-pains{display:grid;gap:14px}
+.sp-pain{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;transition:box-shadow .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.sp-pain:hover{box-shadow:var(--sh1);transform:translateY(-2px)}
+.sp-pain>div{padding:20px 22px}
+.sp-pain .pb{background:var(--tw);border-right:1px solid var(--line)}
+.sp-pain small{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.sp-pain .pf small{color:var(--br)}
+.sp-pain b{display:block;font-size:16.5px;line-height:1.4;font-weight:600;color:var(--ink)}
+.sp-pain p{font-size:15.5px;line-height:1.55;color:var(--ink);margin:0}
+/* what you get: cards or numbered list, one per page */
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sp-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px 28px;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1),border-color .5s}
+.sp-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:transparent}
+.sp-card .n{display:inline-flex;width:36px;height:36px;border-radius:11px;align-items:center;justify-content:center;background:var(--tw);color:var(--brd);font-weight:700;font-size:13px;border:1px solid var(--line)}
+.sp-card h3{margin:18px 0 0;font-size:18.5px;line-height:1.3;letter-spacing:-.01em}
+.sp-card p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.6}
+.sp-grid.g-list{grid-template-columns:1fr 1fr;gap:0 56px}
+.sp-grid.g-list .sp-card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0;display:grid;grid-template-columns:64px 1fr;gap:2px 16px;box-shadow:none;transform:none}
+.sp-grid.g-list .sp-card .n{grid-row:span 2;width:auto;height:auto;background:none;border:0;font-size:34px;line-height:1;color:var(--mk);justify-content:flex-start}
+.sp-grid.g-list .sp-card h3{margin-top:4px}
+/* steps: one line that fills as you scroll */
+.sp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.sp-steps::before,.sp-steps::after{content:"";position:absolute;left:19px;right:19px;top:19px;height:2px;background:var(--line);transform-origin:left center}
+.sp-steps::after{background:var(--br);transition:transform 1.6s cubic-bezier(.22,1,.36,1) .15s}
+.mo .sp-steps::after{transform:scaleX(0)}.mo .sp-steps.in::after{transform:scaleX(1)}
+.sp-steps li{position:relative}
+.sp-steps .sn{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--br);color:var(--brd);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.sp-steps b{display:block;margin-top:18px;font-size:18px;letter-spacing:-.01em}
+.sp-steps p{margin-top:6px;color:var(--ink2);font-size:15px;line-height:1.55}
+/* faq and the rest */
+.sp-two{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.sp .faqs details{background:#fff}
+.sp .proofcard h2{font-size:34px}
+.sp .tchips{justify-content:flex-start}
+.sp .pnote{background:#fff}
+@media (max-width:1000px){
+ .sp-fit,.sp-two{grid-template-columns:1fr;gap:28px}
+ .sp-grid{grid-template-columns:1fr 1fr}
+ .sp-grid.g-list{gap:0 32px}
+ .sp-steps{grid-template-columns:1fr 1fr;row-gap:36px}.sp-steps::before,.sp-steps::after{display:none}
+}
+@media (max-width:620px){
+ .sp section.sp-sec{padding:56px 0}
+ .sph{margin-bottom:24px}.sph h2{font-size:28px}.sph p{font-size:15.5px;margin-top:8px}
+ .sp-pain{grid-template-columns:1fr}.sp-pain .pb{border-right:0;border-bottom:1px solid var(--line)}.sp-pain>div{padding:15px 18px}
+ .sp-pain b{font-size:15.5px}.sp-pain p{font-size:14.5px}
+ .sp-for li{padding:12px 14px;font-size:15px}
+ .sp-grid,.sp-grid.g-list{grid-template-columns:1fr;gap:10px}
+ .sp-card,.sp-grid.g-list .sp-card{display:grid;grid-template-columns:36px 1fr;gap:3px 14px;padding:18px}
+ .sp-grid.g-list .sp-card{padding:18px 0;gap:3px 14px;grid-template-columns:44px 1fr}
+ .sp-grid.g-list .sp-card .n{font-size:28px}
+ .sp-card .n{grid-row:span 2}.sp-card h3{margin-top:7px;font-size:16.5px}.sp-card p{font-size:14.5px;margin-top:2px}
+ .sp-steps{grid-template-columns:1fr;gap:0}
+ .sp-steps::before,.sp-steps::after{display:block;left:19px;right:auto;top:20px;bottom:40px;width:2px;height:auto;transform-origin:center top}
+ .mo .sp-steps::after{transform:scaleY(0)}.mo .sp-steps.in::after{transform:scaleY(1)}
+ .sp-steps li{display:grid;grid-template-columns:40px 1fr;gap:0 16px;padding-bottom:24px}
+ .sp-steps .sn{grid-row:span 2}.sp-steps b{margin-top:8px;font-size:16.5px}.sp-steps p{font-size:14.5px}
+ .sp .proofcard h2{font-size:26px}
+}
+/* calmer, smoother motion everywhere */
+.mo .rv{transform:translate3d(0,18px,0);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.mo .rv.st{transition-delay:calc(var(--i,0)*70ms)}
+.mo .rv.in{transform:none}
