@@ -1483,3 +1483,16 @@ body{overflow-x:clip}
 h1,h2,h3{overflow-wrap:break-word;min-width:0}
 .cs-grid,.sp-grid,.svgrid{min-width:0}
 .cs-grid>*,.sp-grid>*,.svgrid>*{min-width:0}
+
+/* ===== 21st.dev check pass (24 Dec): readable small text and contrast ===== */
+/* light grey labels on cream failed contrast (3.2:1); use the shared muted ink (4.6:1) */
+.zs-bar,.zs-ks span,.zs-note{color:var(--mute)}
+.zs-no{color:var(--br)}
+/* no real reading text under 12px on phones */
+@media (max-width:620px){
+ .hchecks span{font-size:12px}
+ .zs-ks span{font-size:12px}
+}
+.rstat small,.vtag,.zs-lens:after{font-size:12px}
+.hchecks li{border-radius:var(--r-sm)}
+.zs-ks div{border-radius:var(--r-sm)}
