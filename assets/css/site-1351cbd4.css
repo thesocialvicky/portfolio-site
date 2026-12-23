@@ -1532,3 +1532,5 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 .hchecks{max-width:720px!important}
 .vs .it{align-items:center}
 .ps p{color:var(--mute)}
+.pillars .pl{padding-top:28px}
+.pillars .pl a{display:inline-block;margin-top:16px}
