@@ -569,7 +569,7 @@ header .mbtn{display:none}
  .shots{gap:20px}
  .shots a{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line)}
  .shots img{width:820px;max-width:none;border:0;border-radius:0}
- .shots figcaption::after{content:" Swipe to see the whole table."}
+ .shots figcaption::after{content:" Swipe sideways to see all of it."}
 }
 @media (max-width:380px){
  .ph-hero h1{font-size:28px}
