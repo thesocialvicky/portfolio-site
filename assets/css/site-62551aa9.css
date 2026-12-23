@@ -1468,3 +1468,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .kpi{padding:20px 24px}.blk{padding:24px}.csc{padding:24px}.csc .fimg{margin:-24px -24px 16px}
 .sp-pain>div{padding:20px 24px}.sp-card{padding:24px}
 @media (max-width:620px){.csc{padding:20px}.csc .fimg{margin:-20px -20px 16px}.sp-pain>div{padding:16px 20px}.sp-card{padding:20px}.sp-grid.g-list .sp-card{padding:16px 0}}
+
+/* ===== Hallmark floor pass (23 Dec): no eyebrows over headings, no tracked capitals,
+   no decorative dots, no sideways scroll, content shows without scripts ===== */
+html,body{overflow-x:clip}
+body{overflow-x:clip}
+.hd .eb,.sph .eb,.ph-hero .eb,.proofcard .eb,.hero .heb,.pc-t .eb,.final .eb,.lm .eb,.founder .eb{display:none!important}
+.eb,.heb,.sp-pain small,.lb,.vtag,.fnl-k,.sfloat small,.ve-flow .n small,.vg .t,.fm .br,.mp-b small,.tag,.meta,.tl,small,.kpi span{text-transform:none!important;letter-spacing:0!important}
+.sp-pain small{font-size:13px;font-weight:600}
+.sp-for li::before{content:none}
+.sp-for li{padding-left:18px}
+/* Hallmark: no drawn browser or window chrome, headings never overflow */
+.zs-bar i,.vl-top i,.fm .dots,.mini-page .dots{display:none!important}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+.cs-grid,.sp-grid,.svgrid{min-width:0}
+.cs-grid>*,.sp-grid>*,.svgrid>*{min-width:0}
