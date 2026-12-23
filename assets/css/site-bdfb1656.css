@@ -1732,3 +1732,56 @@ img{height:auto}
  .sx-mail span{min-width:104px;font-size:10.5px;padding:5px 10px}.sx-mail{gap:7px}
  .sx-crm{width:94%}
 }
+
+/* ===== Motion system (24 Dec, approved): one rhythm everywhere. UI UX Pro Max motion rules, Astryx tokens, Hallmark restraint.
+   Speeds: --d-fast taps and hovers, --d-entr sections, --d-slow hero details. One easing (--e-std, a soft spring-like ease out).
+   Transform and opacity only, plays once, never blocks a tap, all off for reduce motion. ===== */
+.mo .rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity var(--d-entr) var(--e-std),transform var(--d-entr) var(--e-std)}
+.mo .rv.st{transition-delay:calc(var(--i,0)*45ms)}
+.mo .rv.in{opacity:1;transform:none}
+/* hero: the real funnel bars fill once, top to bottom */
+.mo .fnl-s li::before{transform:scaleX(0);transform-origin:left center;transition:transform var(--d-slow) var(--e-std)}
+.mo.ready .fnl-s li::before{transform:none}
+.mo .fnl-s li:nth-child(1)::before{transition-delay:.35s}.mo .fnl-s li:nth-child(2)::before{transition-delay:.5s}
+.mo .fnl-s li:nth-child(3)::before{transition-delay:.65s}.mo .fnl-s li:nth-child(4)::before{transition-delay:.8s}
+/* Solutions pictures: each plays once when its tile appears */
+@keyframes sxUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes sxPop{from{opacity:0;transform:translate3d(0,8px,0) scale(.94)}to{opacity:1;transform:none}}
+@keyframes sxSlide{from{opacity:0;transform:translate3d(-38px,0,0)}to{opacity:1;transform:none}}
+@keyframes sxLit{from{opacity:.35}to{opacity:1}}
+@keyframes sxFanL{from{opacity:0;transform:translate3d(62px,0,0)}to{opacity:1;transform:none}}
+@keyframes sxFanR{from{opacity:0;transform:translate3d(-62px,0,0)}to{opacity:1;transform:none}}
+.mo .sx.in .sx-ah,.mo .sx.in .sx-ai,.mo .sx.in .sx-af{animation:sxUp var(--d-entr) var(--e-std) both}
+.mo .sx.in .sx-ah{animation-delay:.25s}.mo .sx.in .sx-ai{animation-delay:.35s}.mo .sx.in .sx-af{animation-delay:.45s}
+.mo .sx.in .sx-ph>*{animation:sxUp var(--d-entr) var(--e-std) both}
+.mo .sx.in .sx-ph>:nth-child(1){animation-delay:.25s}.mo .sx.in .sx-ph>:nth-child(2){animation-delay:.32s}.mo .sx.in .sx-ph>:nth-child(3){animation-delay:.39s}
+.mo .sx.in .sx-ph>:nth-child(4){animation-delay:.46s}.mo .sx.in .sx-ph>:nth-child(5){animation-delay:.53s}.mo .sx.in .sx-ph>:nth-child(6){animation-delay:.7s}
+.mo .sx.in .sx-chat span{animation:sxPop var(--d-entr) var(--e-std) both}
+.mo .sx.in .sx-chat .in{animation-delay:.3s}.mo .sx.in .sx-chat .out{animation-delay:.9s}
+.mo .sx.in .sx-crm .won i{animation:sxSlide var(--d-slow) var(--e-std) .55s both}
+.mo .sx.in .sx-mail span{animation:sxLit var(--d-entr) var(--e-std) both}
+.mo .sx.in .sx-mail span:nth-child(1){animation-delay:.3s}.mo .sx.in .sx-mail span:nth-child(2){animation-delay:.6s}.mo .sx.in .sx-mail span:nth-child(3){animation-delay:.9s}
+.mo .sx.in .sx-vid i:nth-child(1){animation:sxFanL var(--d-slow) var(--e-std) .3s both}
+.mo .sx.in .sx-vid i:nth-child(2){animation:sxPop var(--d-entr) var(--e-std) .25s both}
+.mo .sx.in .sx-vid i:nth-child(3){animation:sxFanR var(--d-slow) var(--e-std) .3s both}
+/* hover (laptop) and press (phone) feedback */
+.sx-go svg{transition:transform var(--d-fast) var(--e-std)}
+@media (hover:hover){.sx a:hover .sx-go svg{transform:translateX(4px)}}
+.sx a:active,.csc:active,.oslink:active,.sp-card:active,.svcard:active,.hiw-a:active,.btn:active,.chip:active{transform:scale(.98);transition-duration:var(--d-fast)}
+/* questions open smoothly where the browser supports it */
+:root{interpolate-size:allow-keywords}
+.faqs details::details-content{block-size:0;overflow:hidden;transition:block-size var(--d-med) var(--e-std),content-visibility var(--d-med) allow-discrete}
+.faqs details[open]::details-content{block-size:auto}
+/* soft fade between pages, header stays still (browsers that support it) */
+@view-transition{navigation:auto}
+header{view-transition-name:site-header}
+::view-transition-old(root){animation:vtOut 180ms var(--e-exit) both}
+::view-transition-new(root){animation:vtIn 280ms var(--e-std) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translate3d(0,8px,0)}}
+@media (prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ .mo .rv,.mo .fnl-s li::before{opacity:1!important;transform:none!important;transition:none!important}
+ .mo .sx.in *{animation:none!important}
+ .faqs details::details-content{transition:none}
+}

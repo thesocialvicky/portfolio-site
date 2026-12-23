@@ -147,7 +147,7 @@
     var single = 'main section .hd, main section .band, main section .final > *, main .founder > *, main .proc > *, main .flowwrap > *, main .small.c, main article.cs-hero, main .prose > *, main .blk, main .formcard, main .report, main .two > *, main .wl > *, main .sph, main .proofcard';
     $$(single).forEach(function (el) { if (!el.closest('.hero, .ph-hero')) el.classList.add('rv'); });
     // Card groups: children rise one after another
-    var groups = '.pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks, .gets, .tsteps, .others, .svgrid, .tchips, .sp-for, .sp-pains, .sp-grid, .sp-steps';
+    var groups = '.sxg, .hiw, .who, .pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks, .gets, .tsteps, .others, .svgrid, .tchips, .sp-for, .sp-pains, .sp-grid, .sp-steps';
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; io.unobserve(e.target);
@@ -174,7 +174,7 @@
 
     // Count-up for headline numbers (keeps Indian digit grouping, ₹, x and decimals)
     var fmtIN = function (n) { var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); return rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last; };
-    var counters = [];
+    var counters = $$('.fnl-s b, .sx-pr b, .who .wp b');
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; cio.unobserve(e.target);
