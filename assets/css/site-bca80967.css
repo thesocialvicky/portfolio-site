@@ -1417,3 +1417,54 @@ footer .logo .logo-img{height:36px!important}
 .sp .svh .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-left:0}
 .sp .svh .ctas .btn{margin:0}
 @media (max-width:620px){.sp .svh .ctas{flex-direction:column;gap:10px}.sp .svh .ctas .btn{width:100%}}
+
+/* ===== Design tokens, guided by Meta's Astryx system (23 Dec): one spacing grid, four corner sizes,
+   three shadows, one set of motion timings. Colours stay white with the one bronze accent. ===== */
+:root{
+ --r-sm:12px;--r-md:20px;--r-lg:28px;
+ --sh-low:0 1px 1px rgba(30,22,18,.05),0 2px 8px rgba(30,22,18,.05);
+ --sh-med:0 1px 2px rgba(30,22,18,.06),0 8px 24px -8px rgba(30,22,18,.14);
+ --sh-high:0 2px 2px rgba(30,22,18,.05),0 18px 40px -16px rgba(30,22,18,.22);
+ --d-fast:175ms;--d-med:410ms;--d-entr:550ms;--d-slow:975ms;
+ --e-std:cubic-bezier(.24,1,.4,1);--e-exit:cubic-bezier(.3,0,.6,.6);
+}
+/* corners: small parts 12, cards 20, big panels and media 28 */
+.chip,.sp-for li,.pc-i img,.sp-card .n{border-radius:var(--r-sm)}
+.csc,.kpi,.blk,.svcard,.sp-card,.sp-pain,.oslink,.pnote,.faqs details,.tsteps li,.pc-i,.fhero{border-radius:var(--r-md)}
+.csc .fimg{border-radius:var(--r-md) var(--r-md) 0 0}
+.sp-grid.g-list .sp-card{border-radius:0}
+.proofcard .pc-i{border-radius:var(--r-lg)}
+/* shadows */
+.oslink,.tsteps li{box-shadow:var(--sh-low)}
+/* motion: fast for hovers, medium-long for things arriving, exit curve for leaving */
+.mo .rv{transform:translate3d(0,16px,0);transition:opacity var(--d-entr) var(--e-std),transform var(--d-entr) var(--e-std)}
+.mo .rv.st{transition-delay:calc(var(--i,0)*60ms)}
+.mo .rv.in{transform:none}
+.mo .hin{transition:opacity var(--d-entr) var(--e-std),transform var(--d-entr) var(--e-std)!important;transition-delay:calc(var(--i,0)*50ms + 40ms)!important}
+.sp-steps::after{transition:transform var(--d-slow) var(--e-std) .1s}
+.chip,.btn,.oslink,.svcard,.csc,.sp-card,.sp-pain,.bc{transition:transform var(--d-med) var(--e-std),box-shadow var(--d-med) var(--e-std),border-color var(--d-fast) var(--e-std),background-color var(--d-fast) var(--e-std)}
+.faqs summary,.mn-g summary,.fcol summary,a{transition-timing-function:var(--e-std)}
+@media (hover:hover){
+ .sp-card:hover,.svcard:hover,.csc:hover,.bc:hover{transform:translateY(-4px);box-shadow:var(--sh-high)}
+ .oslink:hover,.chip:hover{transform:translateY(-2px);box-shadow:var(--sh-med)}
+ .sp-pain:hover{transform:translateY(-2px);box-shadow:var(--sh-med)}
+ .btn:hover{transform:translateY(-1px)}
+}
+/* touch screens: no lift that sticks after a tap */
+@media (hover:none){
+ .sp-card:hover,.svcard:hover,.csc:hover,.bc:hover,.oslink:hover,.chip:hover,.sp-pain:hover,.btn:hover{transform:none}
+}
+/* keyboard focus: one ring everywhere */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.csc:focus-within,.sp-card:focus-within{outline:2px solid var(--br);outline-offset:3px}
+.csc .stretch:focus-visible{outline:none}
+/* reduced motion: change at once */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;transition-delay:0s!important}
+ .mo .rv,.mo .hin{opacity:1!important;transform:none!important}
+ .mo .sp-steps::after{transform:none!important}
+}
+/* spacing on the 4px grid for the shared blocks */
+.kpi{padding:20px 24px}.blk{padding:24px}.csc{padding:24px}.csc .fimg{margin:-24px -24px 16px}
+.sp-pain>div{padding:20px 24px}.sp-card{padding:24px}
+@media (max-width:620px){.csc{padding:20px}.csc .fimg{margin:-20px -20px 16px}.sp-pain>div{padding:16px 20px}.sp-card{padding:20px}.sp-grid.g-list .sp-card{padding:16px 0}}
