@@ -1552,11 +1552,11 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 .sol a:focus-visible{outline:2px solid var(--br);outline-offset:-2px;border-radius:var(--r-sm)}
 .sol-all{text-align:center;margin-top:32px}
 
-.stg{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--line)}
-.stg li{display:flex;flex-direction:column;gap:16px;padding-top:28px}
-.stg-n{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--br)}
-.stg h3{font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
-.stg p{margin:0 0 16px;color:var(--ink2);font-size:16px;line-height:1.55}
+.hiw{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--line)}
+.hiw li{display:flex;flex-direction:column;gap:16px;padding-top:28px}
+.hiw-n{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--br)}
+.hiw h3{font-size:26px;letter-spacing:-.02em;margin:0 0 8px}
+.hiw p{margin:0 0 16px;color:var(--ink2);font-size:16px;line-height:1.55}
 .tone .dots{display:none}
 
 @media (max-width:760px){
@@ -1567,17 +1567,17 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
  .sol-t em{font-size:13.5px}
  .sol-p{font-size:13.5px;color:var(--br);font-weight:500}
  .sol-all{margin-top:24px}
- .stg{grid-template-columns:1fr;gap:0;border-top:0}
- .stg li{flex-direction:row;gap:16px;padding:0 0 28px;position:relative}
- .stg li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:8px;width:1px;background:var(--line)}
- .stg-n{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--soft-2);font-size:14px;letter-spacing:0}
- .stg h3{font-size:19px;margin:6px 0 4px}
- .stg p{font-size:15px;margin-bottom:8px}
- .stg li:last-child{padding-bottom:0}
+ .hiw{grid-template-columns:1fr;gap:0;border-top:0}
+ .hiw li{flex-direction:row;gap:16px;padding:0 0 28px;position:relative}
+ .hiw li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:8px;width:1px;background:var(--line)}
+ .hiw-n{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--soft-2);font-size:14px;letter-spacing:0}
+ .hiw h3{font-size:19px;margin:6px 0 4px}
+ .hiw p{font-size:15px;margin-bottom:8px}
+ .hiw li:last-child{padding-bottom:0}
 }
 :root{--soft:#FCF8F4;--soft-2:#FBF3EC}
 @media (min-width:761px){.sol a{grid-template-columns:40px minmax(0,1fr) minmax(0,280px) 40px}}
-@media (max-width:760px){.stg-n{border:1px solid var(--pe)}}
+@media (max-width:760px){.hiw-n{border:1px solid var(--pe)}}
 
 /* ===== UI UX Pro Max checks (24 Dec): visible form labels, tap sizes, SVG icons ===== */
 html{touch-action:manipulation}
@@ -1619,11 +1619,11 @@ img{height:auto}
 .sol a{grid-template-columns:48px minmax(0,1fr) minmax(0,280px) 40px!important}
 .sol-k{display:none}
 /* How I work */
-.stg-a{display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none;height:100%}
-.stg-i{display:none}
-.stg-s{display:none}
-.stg-go{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
-@media (hover:hover){.stg-a:hover .stg-go{text-decoration-color:var(--br)}}
+.hiw-a{display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none;height:100%}
+.hiw-i{display:none}
+.hiw-s{display:none}
+.hiw-go{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+@media (hover:hover){.hiw-a:hover .hiw-go{text-decoration-color:var(--br)}}
 /* Who I work with */
 .wr-i{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-sm);background:var(--soft-2);border:1px solid var(--pe);color:var(--brd);margin-bottom:16px}
 .who .wp b{display:block;font-size:32px;line-height:1.1;letter-spacing:-.02em;color:var(--br);margin-bottom:4px}
@@ -1639,14 +1639,14 @@ img{height:auto}
  .sol-k{display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--brd);background:var(--soft-2);border-radius:999px;padding:3px 10px}
  .sol-a{width:32px!important;height:32px!important;border:0!important}
  /* How I work: three tiles side by side */
- .stg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
- .stg li{display:block!important;padding:0!important}
- .stg li::after{content:none!important}
- .stg-a{align-items:center;text-align:center;gap:10px;padding:18px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;min-height:44px}
- .stg-n,.stg-l,.stg-go{display:none!important}
- .stg-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft-2);color:var(--brd)}
- .stg h3{font-size:16px;margin:0}
- .stg-s{display:block;margin:0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+ .hiw{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .hiw li{display:block!important;padding:0!important}
+ .hiw li::after{content:none!important}
+ .hiw-a{align-items:center;text-align:center;gap:10px;padding:18px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;min-height:44px}
+ .hiw-n,.hiw-l,.hiw-go{display:none!important}
+ .hiw-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft-2);color:var(--brd)}
+ .hiw h3{font-size:16px;margin:0}
+ .hiw-s{display:block;margin:0;font-size:12.5px;line-height:1.35;color:var(--mute)}
  /* Who I work with: icon, industry, one big number */
  .who .wr,.who .wr+.wr{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"i k" "i n";column-gap:14px;row-gap:2px;align-items:center;padding:16px 0!important}
  .wr-i{grid-area:i;width:44px;height:44px;margin:0}
