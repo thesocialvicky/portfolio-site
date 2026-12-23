@@ -1300,3 +1300,19 @@ header nav a{font-weight:500}
 }
 @media (max-width:380px){.logo .logo-img{height:26px!important}}
 footer .logo .logo-img{height:36px!important}
+/* ============ automation work ============ */
+.tchips .lt{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--pe);color:var(--brd);font-style:normal;font-weight:700;font-size:12px;flex:none}
+.aw .csc .res{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.aw .csc .res.q{font-weight:500;color:var(--ink2)}
+.aw .csc .tchips{margin:14px 0}.aw .csc .tchips .chip{font-size:12.5px}
+.awshot{display:block;position:relative;z-index:2;margin:-26px -26px 18px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#F7F4F1;border-radius:24px 24px 0 0}
+.awshot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.awshot:hover img{transform:scale(1.03)}}
+.flowl{list-style:none;max-width:760px}
+.flowl li{position:relative;padding:14px 0 14px 50px;border-top:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.flowl li i{position:absolute;left:0;top:12px;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:var(--br);color:#fff;font-size:13px;font-weight:600;font-style:normal}
+.flowl b{display:block;color:var(--ink)}
+.awlink{display:block;border:1px solid var(--line);border-radius:24px;padding:24px 26px;background:var(--tone);text-decoration:none;color:var(--ink)}
+.awlink b{display:block;font-size:22px;letter-spacing:-.01em;line-height:1.25;margin:0 0 8px}
+.awlink span:last-child{font-weight:600;color:var(--brd);font-size:15px}
+@media(max-width:620px){.awshot{margin:-22px -22px 16px}.awlink b{font-size:19px}}
