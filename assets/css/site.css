@@ -1655,3 +1655,9 @@ img{height:auto}
  .who .wp{grid-area:n;margin:0!important;font-size:13px;color:var(--mute);font-weight:400}
  .who .wp b{display:inline;font-size:15px;color:var(--br);margin:0 4px 0 0;letter-spacing:0}
 }
+
+/* Question cards: inside spacing so text never touches the card edge */
+.sp .faqs details{padding:0 20px;border:1px solid var(--line);margin-bottom:10px}
+.sp .faqs summary{padding:20px 40px 20px 0}
+.sp .faqs summary::after{right:0;top:16px}
+.sp .faqs p{padding:0 0 20px}
