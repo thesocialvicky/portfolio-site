@@ -1406,3 +1406,11 @@ footer .logo .logo-img{height:36px!important}
 .mo .rv{transform:translate3d(0,18px,0);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
 .mo .rv.st{transition-delay:calc(var(--i,0)*70ms)}
 .mo .rv.in{transform:none}
+.sp-grid.g-list .sp-card{align-items:start}
+.sp-grid.g-list .sp-card .n{margin-top:2px}
+@media (max-width:620px){
+ .sp-steps::before,.sp-steps::after{display:none}
+ .sp-steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--line)}
+ .sp-steps li:last-child{padding-bottom:0}
+}
+@media (min-width:1001px){.sp-steps::before,.sp-steps::after{right:calc((100% - 84px)/4 - 19px)}}
