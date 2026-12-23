@@ -1576,3 +1576,5 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
  .stg li:last-child{padding-bottom:0}
 }
 :root{--soft:#FCF8F4;--soft-2:#FBF3EC}
+@media (min-width:761px){.sol a{grid-template-columns:40px minmax(0,1fr) minmax(0,280px) 40px}}
+@media (max-width:760px){.stg-n{border:1px solid var(--pe)}}
