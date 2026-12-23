@@ -1785,3 +1785,8 @@ header{view-transition-name:site-header}
  .mo .sx.in *{animation:none!important}
  .faqs details::details-content{transition:none}
 }
+/* Question cards everywhere (home included): inside spacing so text never touches the card edge */
+.faqs details{padding:0 20px}
+.faqs summary{padding-left:0;padding-right:40px}
+.faqs summary::after{right:0}
+@media (max-width:560px){.faqs details{padding:0 16px}}
