@@ -1414,3 +1414,6 @@ footer .logo .logo-img{height:36px!important}
  .sp-steps li:last-child{padding-bottom:0}
 }
 @media (min-width:1001px){.sp-steps::before,.sp-steps::after{right:calc((100% - 84px)/4 - 19px)}}
+.sp .svh .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-left:0}
+.sp .svh .ctas .btn{margin:0}
+@media (max-width:620px){.sp .svh .ctas{flex-direction:column;gap:10px}.sp .svh .ctas .btn{width:100%}}
