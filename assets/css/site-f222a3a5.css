@@ -1578,3 +1578,22 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 :root{--soft:#FCF8F4;--soft-2:#FBF3EC}
 @media (min-width:761px){.sol a{grid-template-columns:40px minmax(0,1fr) minmax(0,280px) 40px}}
 @media (max-width:760px){.stg-n{border:1px solid var(--pe)}}
+
+/* ===== UI UX Pro Max checks (24 Dec): visible form labels, tap sizes, SVG icons ===== */
+html{touch-action:manipulation}
+/* forms: a visible label above every field, not placeholder-only */
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+.fl span{font-weight:400;color:var(--mute)}
+.fl .f{color:var(--ink);font-weight:400}
+.lmf .row2{align-items:end}
+/* icons inside the comparison lists */
+.vs .it i{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;font-style:normal}
+.vs .me .it i{background:#E9F5EE;color:#2F7A4F}
+.vs .us .it i{background:#F6ECE5;color:var(--mute)}
+/* tap targets: at least 44px tall on touch screens */
+@media (hover:none),(max-width:760px){
+ .hlink{display:inline-flex;align-items:center;min-height:44px;padding-bottom:0;border-bottom:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;text-decoration-thickness:1px}
+ .fgrid a,.fcol a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
+ .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+ .faqs summary{min-height:44px}
+}
