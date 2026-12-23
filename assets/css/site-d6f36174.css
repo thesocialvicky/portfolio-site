@@ -1528,3 +1528,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
  .fnl-g{margin-top:14px;padding-top:12px}
  .fnl-g p{font-size:14px}.fnl-g b{font-size:17px}
 }
+.hero .sub{max-width:620px;text-wrap:balance}
+.hchecks{max-width:720px!important}
+.vs .it{align-items:center}
+.ps p{color:var(--mute)}
