@@ -13,6 +13,7 @@
 - [6,056 leads and 2,318 WhatsApp chats for a B2B manufacturer](case-studies/b2b-manufacturer/)
 - [4,818 leads for my own agency, and what didn’t sell](case-studies/digital-agency-leads/)
 - [532 luxury property leads in Delhi NCR as ad costs rose](case-studies/luxury-real-estate-delhi-ncr/)
+- [₹22.9L in sales and a 3.74x return for a high-ticket handbag reseller](case-studies/handbag-reseller/)
 - [10,527 WhatsApp chats for an exam coaching institute](case-studies/exam-coaching-whatsapp/)
 - [3,726 WhatsApp enquiries for an interior design studio](case-studies/interior-design-whatsapp/)
 
