@@ -1582,9 +1582,9 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0}
 /* ===== UI UX Pro Max checks (24 Dec): visible form labels, tap sizes, SVG icons ===== */
 html{touch-action:manipulation}
 /* forms: a visible label above every field, not placeholder-only */
-.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
-.fl span{font-weight:400;color:var(--mute)}
-.fl .f{color:var(--ink);font-weight:400}
+.flab{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+.flab span{font-weight:400;color:var(--mute)}
+.flab .f{color:var(--ink);font-weight:400}
 .lmf .row2{align-items:end}
 /* icons inside the comparison lists */
 .vs .it i{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;font-style:normal}
