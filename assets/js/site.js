@@ -131,7 +131,7 @@
   }
 
   // ---- motion: entrance, scroll reveal, stagger, count-up, gentle parallax -------
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]nomo\b/.test(location.search);
   var canIO = 'IntersectionObserver' in window;
   var root = document.documentElement;
   if (reduce || !canIO) {
