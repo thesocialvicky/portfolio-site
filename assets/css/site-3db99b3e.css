@@ -1970,3 +1970,9 @@ header .btn{border-radius:6px}
 /* ==== 24 Dec: paid audit line + tighter phone hero buttons (user) ==== */
 .hero .hfor{margin:14px auto 0;font-size:13.5px;color:var(--mut,#7a6a5d);text-align:center}
 @media (max-width:620px){.hero .ctas{gap:4px;margin-top:20px}.hero .ctas .btn.lg{width:100%;height:auto;min-height:48px;line-height:48px;font-size:15.5px}.hero .hlink{min-height:40px}.hero .hfor{margin-top:6px;font-size:12.5px}}
+
+/* ==== 24 Dec: bigger header logo, mainly on phones (user: "very looking small in my mobile") ==== */
+header .logo .logo-img{height:44px!important}
+@media (max-width:980px){header .logo .logo-img{height:40px!important}}
+@media (max-width:620px){header .logo .logo-img{height:37px!important}}
+@media (max-width:380px){header .logo .logo-img{height:34px!important}}
