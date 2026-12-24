@@ -99,7 +99,7 @@
           .then(function () { btn.disabled = false; });
       } else if (CONFIG.whatsapp) {
         var lines = Object.keys(data).filter(function (k) { return data[k] && k !== 'page'; }).map(function (k) { return k + ': ' + data[k]; });
-        window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Hi Vikash, ' + (data.form === 'audit' ? 'I’d like a free funnel audit.' : 'please send me the WhatsApp follow-up checklist.') + '\n' + lines.join('\n')), '_blank', 'noopener');
+        window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Hi Vikash, ' + (data.form === 'audit' ? 'I’d like to book a funnel audit.' : 'please send me the WhatsApp follow-up checklist.') + '\n' + lines.join('\n')), '_blank', 'noopener');
         done('WhatsApp is opening with your details. Press send there.');
       } else {
         msg.textContent = 'This form isn’t switched on yet. Please check back soon.'; msg.className = 'small fmsg err';
@@ -124,8 +124,8 @@
       var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
       res.innerHTML = leaks.length
         ? '<span class="eb">Your result</span><h2>Your funnel has ' + leaks.length + ' leak' + (leaks.length > 1 ? 's' : '') + '.</h2><p class="sub" style="margin-top:8px">Here’s the fix for each, biggest first.</p><ul>' +
-          leaks.map(function (l) { return '<li>' + esc(l.fix) + '</li>'; }).join('') + '</ul><a class="btn lg" href="../audit/">Get a free audit of these leaks</a>'
-        : '<span class="eb">Your result</span><h2>No leaks found.</h2><p class="sub" style="margin-top:8px">Your funnel looks strong. A free audit can still find the next gain.</p><a class="btn lg" href="../audit/" style="margin-top:18px">Book a free audit</a>';
+          leaks.map(function (l) { return '<li>' + esc(l.fix) + '</li>'; }).join('') + '</ul><a class="btn lg" href="../audit/">Book an audit of these leaks</a>'
+        : '<span class="eb">Your result</span><h2>No leaks found.</h2><p class="sub" style="margin-top:8px">Your funnel looks strong. An audit can still find the next gain.</p><a class="btn lg" href="../audit/" style="margin-top:18px">Book a funnel audit</a>';
       res.hidden = false; res.focus(); res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }

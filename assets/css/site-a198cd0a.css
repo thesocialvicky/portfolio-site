@@ -1966,3 +1966,7 @@ header .btn{border-radius:6px}
 
 /* ==== 24 Dec: phone hero highlight, gap between the two bronze blocks (user: "Add some gap", "Yes") ==== */
 @media (max-width:620px){.hero h1{line-height:1.5}.hero h1 .hb{padding:0 .14em;line-height:inherit}}
+
+/* ==== 24 Dec: paid audit line + tighter phone hero buttons (user) ==== */
+.hero .hfor{margin:14px auto 0;font-size:13.5px;color:var(--mut,#7a6a5d);text-align:center}
+@media (max-width:620px){.hero .ctas{gap:4px;margin-top:20px}.hero .ctas .btn.lg{width:100%;height:auto;min-height:48px;line-height:48px;font-size:15.5px}.hero .hlink{min-height:40px}.hero .hfor{margin-top:6px;font-size:12.5px}}
