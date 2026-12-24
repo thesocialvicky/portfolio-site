@@ -1733,56 +1733,33 @@ img{height:auto}
  .sx-crm{width:94%}
 }
 
-/* ===== Motion system (24 Dec, approved): one rhythm everywhere. UI UX Pro Max motion rules, Astryx tokens, Hallmark restraint.
-   Speeds: --d-fast taps and hovers, --d-entr sections, --d-slow hero details. One easing (--e-std, a soft spring-like ease out).
-   Transform and opacity only, plays once, never blocks a tap, all off for reduce motion. ===== */
-.mo .rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity var(--d-entr) var(--e-std),transform var(--d-entr) var(--e-std)}
-.mo .rv.st{transition-delay:calc(var(--i,0)*45ms)}
-.mo .rv.in{opacity:1;transform:none}
-/* hero: the real funnel bars fill once, top to bottom */
-.mo .fnl-s li::before{transform:scaleX(0);transform-origin:left center;transition:transform var(--d-slow) var(--e-std)}
-.mo.ready .fnl-s li::before{transform:none}
-.mo .fnl-s li:nth-child(1)::before{transition-delay:.35s}.mo .fnl-s li:nth-child(2)::before{transition-delay:.5s}
-.mo .fnl-s li:nth-child(3)::before{transition-delay:.65s}.mo .fnl-s li:nth-child(4)::before{transition-delay:.8s}
-/* Solutions pictures: each plays once when its tile appears */
-@keyframes sxUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
-@keyframes sxPop{from{opacity:0;transform:translate3d(0,8px,0) scale(.94)}to{opacity:1;transform:none}}
-@keyframes sxSlide{from{opacity:0;transform:translate3d(-38px,0,0)}to{opacity:1;transform:none}}
-@keyframes sxLit{from{opacity:.35}to{opacity:1}}
-@keyframes sxFanL{from{opacity:0;transform:translate3d(62px,0,0)}to{opacity:1;transform:none}}
-@keyframes sxFanR{from{opacity:0;transform:translate3d(-62px,0,0)}to{opacity:1;transform:none}}
-.mo .sx.in .sx-ah,.mo .sx.in .sx-ai,.mo .sx.in .sx-af{animation:sxUp var(--d-entr) var(--e-std) both}
-.mo .sx.in .sx-ah{animation-delay:.25s}.mo .sx.in .sx-ai{animation-delay:.35s}.mo .sx.in .sx-af{animation-delay:.45s}
-.mo .sx.in .sx-ph>*{animation:sxUp var(--d-entr) var(--e-std) both}
-.mo .sx.in .sx-ph>:nth-child(1){animation-delay:.25s}.mo .sx.in .sx-ph>:nth-child(2){animation-delay:.32s}.mo .sx.in .sx-ph>:nth-child(3){animation-delay:.39s}
-.mo .sx.in .sx-ph>:nth-child(4){animation-delay:.46s}.mo .sx.in .sx-ph>:nth-child(5){animation-delay:.53s}.mo .sx.in .sx-ph>:nth-child(6){animation-delay:.7s}
-.mo .sx.in .sx-chat span{animation:sxPop var(--d-entr) var(--e-std) both}
-.mo .sx.in .sx-chat .in{animation-delay:.3s}.mo .sx.in .sx-chat .out{animation-delay:.9s}
-.mo .sx.in .sx-crm .won i{animation:sxSlide var(--d-slow) var(--e-std) .55s both}
-.mo .sx.in .sx-mail span{animation:sxLit var(--d-entr) var(--e-std) both}
-.mo .sx.in .sx-mail span:nth-child(1){animation-delay:.3s}.mo .sx.in .sx-mail span:nth-child(2){animation-delay:.6s}.mo .sx.in .sx-mail span:nth-child(3){animation-delay:.9s}
-.mo .sx.in .sx-vid i:nth-child(1){animation:sxFanL var(--d-slow) var(--e-std) .3s both}
-.mo .sx.in .sx-vid i:nth-child(2){animation:sxPop var(--d-entr) var(--e-std) .25s both}
-.mo .sx.in .sx-vid i:nth-child(3){animation:sxFanR var(--d-slow) var(--e-std) .3s both}
-/* hover (laptop) and press (phone) feedback */
-.sx-go svg{transition:transform var(--d-fast) var(--e-std)}
-@media (hover:hover){.sx a:hover .sx-go svg{transform:translateX(4px)}}
-.sx a:active,.csc:active,.oslink:active,.sp-card:active,.svcard:active,.hiw-a:active,.btn:active,.chip:active{transform:scale(.98);transition-duration:var(--d-fast)}
+/* ===== Quiet motion (24 Dec, replaces the louder set; user wants motion nobody notices).
+   Reference feel: content already there, small hover lift, soft details. Opacity and transform only. ===== */
+:root{--q-ease:cubic-bezier(.25,.1,.25,1);--q-fast:220ms;--q-med:300ms;--q-fade:600ms}
+/* sections below the first screen fade in once, together, no rise */
+.qm .qf{opacity:0;transition:opacity var(--q-fade) var(--q-ease)}
+.qm .qf.in{opacity:1}
+/* cards: lift 2px with a soft shadow, laptop and mouse only */
+.csc,.bx,.pc,.bc,.svcard,.sp-card,.oslink,.chip,.sp-pain,.sx a,.hiw-a,.logos .chip{transition:transform var(--q-med) var(--q-ease),box-shadow var(--q-med) var(--q-ease),border-color var(--q-med) var(--q-ease)}
+@media (hover:hover){
+ .csc:hover,.bx:hover,.pc:hover,.bc:hover,.svcard:hover,.sp-card:hover,.sx a:hover,.hiw-a:hover{transform:translateY(-2px);box-shadow:var(--sh-med)}
+ .oslink:hover,.chip:hover,.logos .chip:hover,.sp-pain:hover{transform:translateY(-1px);box-shadow:var(--sh-med)}
+ .btn:hover{transform:none;box-shadow:none;filter:brightness(.9)}
+ .cr:hover .im img,.svcard:hover .sp img,.awshot:hover img,.csc:hover .fimg img,.mo .wall .rv.in:hover .im img{transform:none}
+ .sx a:hover .sx-go svg,.oslink:hover i,.allsvc a:hover span{transform:translateX(2px)}
+}
+@media (hover:none){
+ .csc:hover,.bx:hover,.pc:hover,.bc:hover,.svcard:hover,.sp-card:hover,.sx a:hover,.hiw-a:hover,.oslink:hover,.chip:hover,.sp-pain:hover,.btn:hover{transform:none}
+}
+.btn{transition:filter var(--q-fast) var(--q-ease),background-color var(--q-fast) var(--q-ease)}
 /* questions open smoothly where the browser supports it */
 :root{interpolate-size:allow-keywords}
-.faqs details::details-content{block-size:0;overflow:hidden;transition:block-size var(--d-med) var(--e-std),content-visibility var(--d-med) allow-discrete}
+.faqs details::details-content{block-size:0;overflow:hidden;transition:block-size var(--q-med) var(--q-ease),content-visibility var(--q-med) allow-discrete}
 .faqs details[open]::details-content{block-size:auto}
-/* soft fade between pages, header stays still (browsers that support it) */
-@view-transition{navigation:auto}
-header{view-transition-name:site-header}
-::view-transition-old(root){animation:vtOut 180ms var(--e-exit) both}
-::view-transition-new(root){animation:vtIn 280ms var(--e-std) both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0;transform:translate3d(0,8px,0)}}
+/* phone audit bar eases up after the first section */
+.bar{transition:transform 360ms cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){
- @view-transition{navigation:none}
- .mo .rv,.mo .fnl-s li::before{opacity:1!important;transform:none!important;transition:none!important}
- .mo .sx.in *{animation:none!important}
+ .qm .qf{opacity:1!important;transition:none!important}
  .faqs details::details-content{transition:none}
 }
 /* Question cards everywhere (home included): inside spacing so text never touches the card edge */
