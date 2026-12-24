@@ -1949,3 +1949,7 @@ header .btn{border-radius:6px}
 #services .sx a{background:#fff}
 @media (max-width:620px){.tg{margin-bottom:12px;font-size:11.5px}.hd.sp h2{font-size:30px}.hd.sp .hn{display:none}.hero h1 .hb{line-height:1.3}}
 @media (min-width:981px){header.scrolled{background:#fff;border-bottom:1px solid var(--line)}}
+@media (min-width:981px){.hero h1{max-width:1120px;font-size:64px;line-height:1.32;letter-spacing:-.035em}}
+.hero h1 .hb{padding:.02em .16em .06em;white-space:nowrap}
+@media (max-width:620px){.hero h1 .hb{white-space:normal}}
+.fstage>*:first-child,.fstage .fc,.fstage [class*="card"]{border-radius:6px!important}
