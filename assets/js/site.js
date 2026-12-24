@@ -134,6 +134,7 @@
   // first screen fades in once, softly, as it arrives. No rising, no delays, no counting numbers.
   var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]nomo\b/.test(location.search);
   var root2 = document.documentElement;
+  $$('.rv').forEach(function (el) { el.classList.add('in'); });
   if (!reduce && 'IntersectionObserver' in window) try {
     var vh = window.innerHeight;
     var parts = $$('main > *').slice(1).filter(function (el) { return el.getBoundingClientRect().top > vh; });
@@ -147,6 +148,7 @@
       window.addEventListener('beforeprint', showAll);
       window.addEventListener('hashchange', showAll);
       if (location.hash) showAll();
+      setTimeout(showAll, 4000); // safety net: nothing stays hidden
     }
   } catch (err) { root2.classList.remove('qm'); $$('.qf').forEach(function (el) { el.classList.add('in'); }); }
 })();

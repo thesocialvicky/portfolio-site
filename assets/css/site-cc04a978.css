@@ -1767,6 +1767,9 @@ img{height:auto}
  .csc:hover,.bx:hover,.pc:hover,.bc:hover,.svcard:hover,.sp-card:hover,.sx a:hover,.hiw-a:hover,.oslink:hover,.chip:hover,.sp-pain:hover,.btn:hover{transform:none}
 }
 .btn{transition:filter var(--q-fast) var(--q-ease),background-color var(--q-fast) var(--q-ease)}
+/* older pages mark some blocks with .rv in their markup; the quiet set never hides them */
+.js .rv,.mo .rv{opacity:1!important;transform:none!important;transition:none!important}
+.js .zs-row.rv .zs-lens{opacity:1;transform:none}
 /* first screen: one soft fade as the page opens (pure CSS, never depends on the script) */
 @keyframes qIn{from{opacity:0}to{opacity:1}}
 main > :first-child{animation:qIn 520ms var(--q-ease) 40ms both}
