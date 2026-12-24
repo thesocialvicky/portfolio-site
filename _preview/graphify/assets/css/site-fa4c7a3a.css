@@ -1953,3 +1953,4 @@ header .btn{border-radius:6px}
 .hero h1 .hb{padding:.02em .16em .06em;white-space:nowrap}
 @media (max-width:620px){.hero h1 .hb{white-space:normal}}
 .fstage>*:first-child,.fstage .fc,.fstage [class*="card"]{border-radius:6px!important}
+.hiwx .hiw-a,.hiwx .hiw-a:hover,.hiwx .hiw li{box-shadow:none!important;transform:none!important;background:transparent!important}
