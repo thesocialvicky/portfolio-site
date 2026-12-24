@@ -2007,7 +2007,7 @@ header .logo .logo-img{height:44px!important}
 /* ==== 24 Dec: hero fixes from the Graphify comparison (user said yes) ==== */
 .hero{background:linear-gradient(90deg,rgba(138,85,50,.055) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(180deg,rgba(138,85,50,.055) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(180deg,#FFFFFF 0%,#F6E2CD 40%,#EBC7A4 80%,#FFFFFF 100%)!important}
 .hero .htrust{display:inline-flex;align-items:center;gap:10px;margin:0 auto 26px;padding:6px 14px 6px 6px;border:1px solid rgba(138,85,50,.22);border-radius:999px;background:rgba(255,255,255,.7);font-size:14px;font-weight:500;color:var(--ink)}
-.hero .htrust span{display:inline-block;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);color:#fff;font-size:12.5px;font-weight:600}
+.hero .htrust .ht-y{display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);color:#fff;font-size:12.5px;font-weight:600}
 .hero .hfee{margin:14px 0 0;font-size:14px;font-weight:500;color:var(--ink2);text-align:center}
 .hero .hworks{margin:26px auto 0;text-align:center}
 .hero .hw-l{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink2);margin-bottom:10px}
@@ -2015,7 +2015,7 @@ header .logo .logo-img{height:44px!important}
 .hero .hworks li{display:flex;align-items:center}
 .hero .hworks img{width:22px;height:22px;object-fit:contain;filter:grayscale(1);opacity:.7}
 .hero .hworks .hw-m{font-size:13px;font-weight:600;color:var(--ink2)}
-@media (max-width:620px){.hero .htrust{font-size:12.5px;margin-bottom:18px;padding:5px 12px 5px 5px}.hero .htrust span{font-size:11.5px}.hero .hfee{margin-top:8px;font-size:13px}.hero .hworks{margin-top:18px}.hero .hworks ul{gap:14px}.hero .hworks img{width:20px;height:20px}}
+@media (max-width:620px){.hero .htrust{font-size:12.5px;margin-bottom:18px;padding:5px 12px 5px 5px}.hero .htrust .ht-y{font-size:11.5px}.hero .hfee{margin-top:8px;font-size:13px}.hero .hworks{margin-top:18px}.hero .hworks ul{gap:14px}.hero .hworks img{width:20px;height:20px}}
 /* fixes 3 and 5: lighter headline, matched button pair with arrow */
 .hero h1{font-weight:600}
 .hero .ctas .btn.lg{display:inline-flex;align-items:center;justify-content:center;gap:10px}
@@ -2025,3 +2025,7 @@ header .logo .logo-img{height:44px!important}
 @media (hover:hover){.hero .hlink.hbtn2:hover{background:#fff;border-color:#8A5532}}
 .hero .ctas{gap:14px}
 @media (max-width:620px){.hero .ctas{gap:10px}.hero .hlink.hbtn2{width:100%;min-height:48px;font-size:15.5px}}
+
+/* phone: keep the trust pill on one line */
+.hero .htrust .ht-t{white-space:nowrap}
+@media (max-width:620px){.hero .htrust{max-width:100%;gap:8px}.hero .htrust .ht-w{display:none}}
