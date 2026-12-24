@@ -7,13 +7,14 @@
 - Results: More than ₹3 crore of ad spend managed, on funnels returning about 5 to 6x (his own totals across client and own accounts). Online education: 1,057 paid bookings and a 3.22x return across two accounts. Exam coaching: 10,527 WhatsApp chats. B2B manufacturer: 6,056 leads and 2,318 WhatsApp chats.
 - Cities: Raipur (home), plus Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad, mostly online.
 
-## Case studies
+## Ads work
 - [1,057 paid bookings and a 3.22x return for an online education company](case-studies/online-education-funnel/)
 - [A ₹199 front end and a ₹4,800 back end: ₹61.8L of ad spend for one education business](case-studies/edtech-low-ticket-funnel/)
 - [6,056 leads and 2,318 WhatsApp chats for a B2B manufacturer](case-studies/b2b-manufacturer/)
 - [4,818 leads for my own agency, and what didn’t sell](case-studies/digital-agency-leads/)
 - [532 luxury property leads in Delhi NCR as ad costs rose](case-studies/luxury-real-estate-delhi-ncr/)
 - [₹22.9L in sales and a 3.74x return for a high-ticket handbag reseller](case-studies/handbag-reseller/)
+- [2,036 leads and WhatsApp chats for a group travel brand, trip by trip](case-studies/group-travel-leads/)
 - [10,527 WhatsApp chats for an exam coaching institute](case-studies/exam-coaching-whatsapp/)
 - [3,726 WhatsApp enquiries for an interior design studio](case-studies/interior-design-whatsapp/)
 
