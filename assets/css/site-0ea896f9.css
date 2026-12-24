@@ -1955,3 +1955,11 @@ header .btn{border-radius:6px}
 .fstage>*:first-child,.fstage .fc,.fstage [class*="card"]{border-radius:6px!important}
 .hiwx .hiw-a,.hiwx .hiw-a:hover,.hiwx .hiw li{box-shadow:none!important;transform:none!important;background:transparent!important}
 @media (max-width:620px){.hiwx .hiw-a{border-radius:4px!important;background:#fff!important}.who .wr{align-items:start}}
+
+/* ==== 24 Dec: buttons and hero highlight use the bronze gradient of the big numbers (user's pick) ==== */
+:root{--btn:#8A5532}
+.btn,header .btn,.btn.lg{background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%)}
+@media(hover:hover){.btn:hover{background:linear-gradient(180deg,#A86E46 0%,#7A4A2B 100%)}}
+.btn.ghost{background:#fff;color:var(--ink)}
+@media(hover:hover){.btn.ghost:hover{background:var(--pe)}}
+.hero h1 .hb{background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);color:#fff}
