@@ -19,4 +19,4 @@
 - [3,726 WhatsApp enquiries for an interior design studio](case-studies/interior-design-whatsapp/)
 
 ## Contact
-- [Funnel audit, $499](audit/)
+- [Funnel audit, ₹999.99](audit/)
