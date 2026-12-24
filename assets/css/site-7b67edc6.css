@@ -1817,3 +1817,5 @@ img{height:auto}
  .hero .w>*,.hero .stage,.ph-hero *,.svh>*,.fnl-s li::before{animation:none!important}
  .mm .mr,.mm .zs-row.mr .zs-lens{opacity:1!important;transform:none!important;transition:none!important}
 }
+/* final audit band: keep space under the heading when the line below it is hidden on phones */
+.final h2{margin:0 0 20px}
