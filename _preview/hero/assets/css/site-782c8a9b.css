@@ -2016,3 +2016,12 @@ header .logo .logo-img{height:44px!important}
 .hero .hworks img{width:22px;height:22px;object-fit:contain;filter:grayscale(1);opacity:.7}
 .hero .hworks .hw-m{font-size:13px;font-weight:600;color:var(--ink2)}
 @media (max-width:620px){.hero .htrust{font-size:12.5px;margin-bottom:18px;padding:5px 12px 5px 5px}.hero .htrust span{font-size:11.5px}.hero .hfee{margin-top:8px;font-size:13px}.hero .hworks{margin-top:18px}.hero .hworks ul{gap:14px}.hero .hworks img{width:20px;height:20px}}
+/* fixes 3 and 5: lighter headline, matched button pair with arrow */
+.hero h1{font-weight:600}
+.hero .ctas .btn.lg{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.hero .harr{transition:transform 150ms ease-out}
+@media (hover:hover){.hero .ctas .btn.lg:hover .harr{transform:translateX(3px)}}
+.hero .hlink.hbtn2{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:1px solid rgba(138,85,50,.35);border-radius:6px;background:rgba(255,255,255,.75);text-decoration:none;font-size:17px;transition:background-color 150ms ease-out,border-color 150ms ease-out}
+@media (hover:hover){.hero .hlink.hbtn2:hover{background:#fff;border-color:#8A5532}}
+.hero .ctas{gap:14px}
+@media (max-width:620px){.hero .ctas{gap:10px}.hero .hlink.hbtn2{width:100%;min-height:48px;font-size:15.5px}}
