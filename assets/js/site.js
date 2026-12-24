@@ -173,3 +173,10 @@
     }
   } catch (err) { root2.classList.remove('mm'); $$('.mr').forEach(function (el) { el.classList.add('mon'); }); }
 })();
+
+/* How I work: the stage you point at or tap shows its picture (laptop) */
+(function(){var w=document.querySelector('.hiwx');if(!w)return;var li=w.querySelectorAll('.hiw li'),v=w.querySelectorAll('.hv');
+function set(i){li.forEach(function(x){x.classList.toggle('on',x.dataset.i==i)});v.forEach(function(x){x.classList.toggle('on',x.dataset.i==i)})}
+li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.i)});x.addEventListener('focusin',function(){set(x.dataset.i)})});})();
+/* header gets its white background once the page moves */
+(function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',window.scrollY>8)}f();window.addEventListener('scroll',f,{passive:true});})();

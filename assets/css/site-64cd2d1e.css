@@ -1819,3 +1819,139 @@ img{height:auto}
 }
 /* final audit band: keep space under the heading when the line below it is hidden on phones */
 .final h2{margin:0 0 20px}
+
+/* ==== 24 Dec: reference refresh (alignment from Kite, lists from Graphify, panels from Paperclip) ==== */
+:root{--tone:#FAF4EC;--line:#ECE2D7}
+.hd.sp{text-align:left;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.hd.sp h2{margin:0;max-width:760px}
+.hd.sp .hn{margin:0;max-width:330px;font-size:15.5px;line-height:1.55;color:var(--ink2);padding-bottom:6px}
+.hd.sp .hl{color:var(--br)}
+@media (min-width:981px){
+ .hd.sp h2,.founder h2,.final h2{font-size:58px;line-height:1.02;letter-spacing:-.045em}
+ section{padding:120px 0}
+ .zs .hd.sp{margin-bottom:48px}
+ /* floating pill menu */
+ header{background:transparent;border-bottom:0;top:12px}
+ header .w{max-width:1180px;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:64px;padding:0 10px 0 26px;box-shadow:0 8px 28px -18px rgba(30,22,18,.28)}
+ header .btn{min-height:44px;line-height:44px}
+ header .btn.ghost{line-height:42px}
+ .hero{margin-top:-76px;padding-top:150px}
+}
+@media (max-width:980px){
+ .hd.sp{display:block;padding-bottom:20px;margin-bottom:32px}
+ .hd.sp .hn{margin-top:10px;max-width:none}
+}
+@media (max-width:620px){
+ .hd.sp{padding-bottom:16px;margin-bottom:24px}
+ .hd.sp h2{font-size:32px;letter-spacing:-.035em}
+}
+/* How I work: list left, picture right */
+.hiwx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.hiwx .hiw{display:block;border-top:0;margin:0}
+.hiwx .hiw li{padding:0;border-bottom:1px solid var(--line)}
+.hiwx .hiw li:first-child{border-top:1px solid var(--line)}
+.hiwx .hiw-a{display:grid;grid-template-columns:56px 1fr;gap:0 8px;padding:26px 0}
+.hiwx .hiw-n{font-size:15px;font-weight:600;letter-spacing:0;color:var(--mute);padding-top:9px;font-variant-numeric:tabular-nums}
+.hiwx .hiw h3{font-size:30px;letter-spacing:-.03em;margin:0;color:var(--mute);transition:color .3s ease}
+.hiwx .hiw-l,.hiwx .hiw-go{display:none}
+.hiwx .hiw li.on .hiw-n{color:var(--br)}
+.hiwx .hiw li.on h3{color:var(--ink)}
+.hiwx .hiw li.on .hiw-l{display:block;margin:10px 0 14px;max-width:380px}
+.hiwx .hiw li.on .hiw-go{display:inline-block}
+.hiw-v{position:relative;min-height:400px;border-radius:24px;background:var(--tone);padding:44px}
+.tone .hiw-v{background:#fff}
+.hiw-v::before,.hiw-v::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--br);opacity:.55}
+.hiw-v::before{top:14px;left:14px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.hiw-v::after{bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.hv{position:absolute;inset:44px;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.hv.on{opacity:1;transform:none;pointer-events:auto}
+.hv-shot{margin:0;width:100%}
+.hv-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(30,22,18,.35)}
+.hv-shot figcaption{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.hv-page{position:relative;width:min(100%,360px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -26px rgba(30,22,18,.35)}
+.hv-bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.hv-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.hv-pg{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px}
+.hv-pg b{display:block;height:12px;border-radius:6px;background:var(--ink)}.hv-pg .l1{width:88%}.hv-pg .l2{width:62%;margin-bottom:8px}
+.hv-f{display:block;height:34px;border:1px solid var(--line);border-radius:8px}
+.hv-pg em{margin-top:6px;font-style:normal;font-weight:600;font-size:13px;color:#fff;background:var(--btn);text-align:center;padding:11px;border-radius:999px}
+.hv-toast{position:absolute;right:-26px;bottom:-22px;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12px;color:var(--ink2);box-shadow:0 14px 30px -20px rgba(30,22,18,.4)}
+.hv-toast i{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.hv-toast b{display:block;color:var(--ink);font-size:13px}
+.hv-chat{width:min(100%,340px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 0 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px -26px rgba(30,22,18,.35);overflow:hidden}
+.hv-wh{padding:14px 16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.hv-wh b{display:block;font-size:14px}.hv-wh small{font-size:12px;color:var(--ok)}
+.hv-chat span{max-width:80%;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:12px;margin:0 14px}
+.hv-chat .o{background:var(--wa);align-self:flex-end}
+.hv-chat .i{background:var(--tone);align-self:flex-start}
+@media (max-width:980px){.hiwx{display:block}.hiw-v{display:none}
+ .hiwx .hiw-l,.hiwx .hiw-go{display:block}.hiwx .hiw h3{color:var(--ink)}.hiwx .hiw-n{color:var(--br)}}
+@media (min-width:621px) and (max-width:980px){.hiwx .hiw-a{grid-template-columns:48px 1fr}.hiwx .hiw h3{font-size:24px}}
+@media (max-width:620px){.hiwx .hiw{display:grid}.hiwx .hiw li,.hiwx .hiw li:first-child{border:0}.hiwx .hiw-a{display:flex}.hiwx .hiw h3{font-size:16px}.hiwx .hiw-l,.hiwx .hiw-go{display:none!important}}
+/* Who I work with: one row per kind of business */
+.who{display:block!important;border-top:0!important}
+.who .wr{display:grid!important;grid-template-columns:52px minmax(0,3fr) minmax(0,4fr) minmax(0,3fr);gap:24px;align-items:center;padding:26px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;text-align:left}
+.who .wr-i{margin:0!important}
+.who .wk{font-size:15px;font-weight:600;color:var(--ink);margin:0!important}
+.who .wr h3{font-size:22px;letter-spacing:-.02em;margin:0!important}
+.who .wp{margin:0!important;display:flex;align-items:baseline;gap:12px;justify-content:flex-end;text-align:right}
+.who .wp b{font-size:34px;line-height:1;letter-spacing:-.03em;color:var(--br)}
+.who .wp span{font-size:13.5px;color:var(--ink2);max-width:200px;text-align:left}
+@media (max-width:980px){.who .wr{grid-template-columns:44px 1fr;gap:6px 16px}.who .wr-i{grid-row:span 3}.who .wp{justify-content:flex-start;text-align:left}.who .wr h3{font-size:19px}.who .wp b{font-size:28px}}
+/* How to start: one panel, four numbered columns */
+.psx{border:1px solid var(--line);border-radius:24px;background:#fff;overflow:hidden}
+.psbox{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.psbox li{padding:32px 28px 36px;border-left:1px solid var(--line)}
+.psbox li:first-child{border-left:0}
+.psn{display:block;font-size:14px;font-weight:600;color:var(--br);margin-bottom:40px;font-variant-numeric:tabular-nums}
+.psbox h3{font-size:21px;letter-spacing:-.02em;margin:0 0 8px}
+.psbox p{font-size:15px;color:var(--ink2);margin:0}
+.pslook{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:20px 28px;background:var(--tone);border-top:1px solid var(--line)}
+.pslook b{font-size:14px}
+.pslook ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pslook li{font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.psgo{margin-top:32px}
+@media (max-width:980px){.psbox{grid-template-columns:1fr 1fr}.psbox li:nth-child(3){border-left:0}.psbox li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:620px){.psbox{grid-template-columns:1fr}.psbox li{border-left:0;border-top:1px solid var(--line);padding:20px 20px 22px;display:grid;grid-template-columns:40px 1fr;gap:0 8px}.psbox li:first-child{border-top:0}
+ .psn{margin:3px 0 0;grid-row:span 2}.psbox h3{font-size:18px;margin:0 0 4px}.pslook{padding:18px 20px}.pslook ul{display:none}.psgo .btn{width:100%}}
+/* Why work with me: the "with me" side becomes a warm card (Kite) */
+.vs .me{background:#F6EADC!important;border:0!important;border-radius:24px}
+.vs .me .it i{background:#fff!important;color:var(--brd)!important}
+
+/* ==== 24 Dec: Graphify-led layer (label tags, light headings, square cards, dashed menu, highlight blocks) ==== */
+.tg{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink2);background:#F1E9E0;border-radius:4px;padding:5px 10px;margin-bottom:22px}
+.hd.sp{display:block;border-bottom:0;padding-bottom:0;margin-bottom:44px}
+.hd.sp h2{font-weight:500;letter-spacing:-.035em}
+.hd.sp .hn{max-width:620px;margin-top:16px;padding:0;font-size:17px;color:var(--mute)}
+.hd.sp .hl{color:var(--br)}
+@media (min-width:981px){
+ .hd.sp h2{font-size:52px;line-height:1.08;letter-spacing:-.035em}
+ header{background:transparent;border-bottom:0;top:0}
+ header .w{max-width:1200px;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0 32px;min-height:76px}
+ header.scrolled .w,header .w{transition:background .2s ease}
+ nav a{border:1px dashed #D9C6B4;border-radius:2px;padding:7px 14px;margin-right:8px;font-size:14.5px;background:rgba(255,255,255,.35)}
+ nav a:hover{border-style:solid;border-color:var(--br)}
+ .hero{margin-top:-76px;padding-top:150px}
+}
+/* hero: warm band from white into bronze, Graphify style */
+.hero{background:linear-gradient(180deg,#FFFFFF 0%,#F8EBDD 38%,#EFD5BC 78%,#FFFFFF 100%)!important}
+.hero h1{font-weight:600}
+.hero h1 .hb{color:#FBF3EA;background:var(--btn);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .14em;line-height:1.24}
+.hchecks li b{background:rgba(255,255,255,.7);border:1px solid #E7D3C1;padding:0 10px;border-radius:2px}
+.hchecks{border-color:#E2CCB8!important}
+.hchecks li{border-color:#E2CCB8!important}
+/* buttons and cards: squarer corners */
+.btn{border-radius:6px}
+header .btn{border-radius:6px}
+.sx a,.sx,.psx,.hiw-v,.hv-shot img,.hv-page,.hv-chat,.vs .me,.vs .us,.band,.rc,.csc,.bc,.faqs details,.zs-fr{border-radius:4px!important}
+/* bento on a tinted band with a soft glow */
+#services{background:radial-gradient(ellipse 60% 50% at 15% 10%,#F6E6D6 0%,transparent 70%),radial-gradient(ellipse 55% 45% at 90% 85%,#F3E0CE 0%,transparent 70%),#FBF6F0}
+#services .sx a{background:#fff}
+@media (max-width:620px){.tg{margin-bottom:12px;font-size:11.5px}.hd.sp h2{font-size:30px}.hd.sp .hn{display:none}.hero h1 .hb{line-height:1.3}}
+@media (min-width:981px){header.scrolled{background:#fff;border-bottom:1px solid var(--line)}}
+@media (min-width:981px){.hero h1{max-width:1120px;font-size:64px;line-height:1.32;letter-spacing:-.035em}}
+.hero h1 .hb{padding:.02em .16em .06em;white-space:nowrap}
+@media (max-width:620px){.hero h1 .hb{white-space:normal}}
+.fstage>*:first-child,.fstage .fc,.fstage [class*="card"]{border-radius:6px!important}
+.hiwx .hiw-a,.hiwx .hiw-a:hover,.hiwx .hiw li{box-shadow:none!important;transform:none!important;background:transparent!important}
+@media (max-width:620px){.hiwx .hiw-a{border-radius:4px!important;background:#fff!important}.who .wr{align-items:start}}
