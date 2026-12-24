@@ -1770,9 +1770,6 @@ img{height:auto}
 /* older pages mark some blocks with .rv in their markup; the quiet set never hides them */
 .js .rv,.mo .rv{opacity:1!important;transform:none!important;transition:none!important}
 .js .zs-row.rv .zs-lens{opacity:1;transform:none}
-/* first screen: one soft fade as the page opens (pure CSS, never depends on the script) */
-@keyframes qIn{from{opacity:0}to{opacity:1}}
-main > :first-child{animation:qIn 520ms var(--q-ease) 40ms both}
 /* questions open smoothly where the browser supports it */
 :root{interpolate-size:allow-keywords}
 .faqs details::details-content{block-size:0;overflow:hidden;transition:block-size var(--q-med) var(--q-ease),content-visibility var(--q-med) allow-discrete}
@@ -1781,7 +1778,6 @@ main > :first-child{animation:qIn 520ms var(--q-ease) 40ms both}
 .bar{transition:transform 360ms cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){
  .qm .qf{opacity:1!important;transition:none!important}
- main > :first-child{animation:none!important}
  .faqs details::details-content{transition:none}
 }
 /* Question cards everywhere (home included): inside spacing so text never touches the card edge */
@@ -1789,3 +1785,35 @@ main > :first-child{animation:qIn 520ms var(--q-ease) 40ms both}
 .faqs summary{padding-left:0;padding-right:40px}
 .faqs summary::after{right:0}
 @media (max-width:560px){.faqs details{padding:0 16px}}
+
+/* ===== Middle motion (24 Dec, approved "Build it"). UI UX Pro Max subtle tier: reveal 300-400ms with an 8-16px
+   rise, hover under 2px, stagger 40-50ms, power1.out easing. Hallmark restraint, Astryx tokens (one easing, three speeds).
+   Class names: mm (root), mr (reveal), mon (shown). Never .rv/.in/.st/.stg/.hin/.bx. ===== */
+:root{--m-ease:cubic-bezier(.25,.46,.45,.94);--m-in:420ms;--m-rev:380ms}
+@keyframes mUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* opening: first screen pieces fade up one after another, all done in under a second (pure CSS) */
+.hero .w>*,.hero .stage,.ph-hero .eb,.ph-hero h1,.ph-hero .sub,.ph-hero .ticks,.ph-hero .kpis,.ph-hero .mini,.ph-hero .ctas,.ph-hero .meta-row,.ph-hero form,.svh>:not(.svt){animation:mUp var(--m-in) var(--m-ease) both}
+.hero .heb,.ph-hero .eb{animation-delay:0ms}
+.hero h1,.ph-hero h1{animation-delay:60ms}
+.hero .sub,.ph-hero .sub{animation-delay:120ms}
+.hero .ctas,.ph-hero .ticks,.ph-hero .kpis,.ph-hero .mini{animation-delay:180ms}
+.hero .hchecks,.ph-hero .ctas,.ph-hero .meta-row{animation-delay:240ms}
+.hero .stage,.ph-hero form,.svh>:not(.svt){animation-delay:200ms}
+/* the funnel card's bars fill once, left to right */
+.fnl-s li::before{transform-origin:left center;animation:mBar 620ms var(--m-ease) both}
+.fnl-s li:nth-child(1)::before{animation-delay:320ms}.fnl-s li:nth-child(2)::before{animation-delay:400ms}
+.fnl-s li:nth-child(3)::before{animation-delay:480ms}.fnl-s li:nth-child(4)::before{animation-delay:560ms}
+/* scrolling: headings and cards fade up a little as they arrive (script adds mr only below the first screen) */
+.mm .mr{opacity:0;transform:translate3d(0,12px,0);transition:opacity var(--m-rev) var(--m-ease),transform var(--m-rev) var(--m-ease);transition-delay:var(--md,0ms)}
+.mm .mr.mon{opacity:1;transform:none}
+/* Real accounts: the zoomed circle grows into place over its screenshot */
+.mm .zs-row.mr .zs-lens{opacity:0;transform:scale(.86);transition:opacity 420ms var(--m-ease) 180ms,transform 560ms var(--m-ease) 180ms}
+.mm .zs-row.mr.mon .zs-lens{opacity:1;transform:none}
+/* press feedback */
+.btn:active{filter:brightness(.85)}
+@media (prefers-reduced-motion:reduce){
+ .hero .w>*,.hero .stage,.ph-hero *,.svh>*,.fnl-s li::before{animation:none!important}
+ .mm .mr,.mm .zs-row.mr .zs-lens{opacity:1!important;transform:none!important;transition:none!important}
+}

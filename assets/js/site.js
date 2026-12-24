@@ -130,25 +130,46 @@
     });
   }
 
-  // ---- motion: quiet by design. Content is never held back for long: each section below the
-  // first screen fades in once, softly, as it arrives. No rising, no delays, no counting numbers.
+  // ---- motion: middle level. The first screen animates in pure CSS. Below it, headings and cards fade up
+  // a little as they arrive (cards in a row follow 50ms apart, at most four). Anything already on screen
+  // when the page opens is never hidden, and a scroll check makes sure nothing can stay hidden.
   var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]nomo\b/.test(location.search);
   var root2 = document.documentElement;
-  $$('.rv').forEach(function (el) { el.classList.add('in'); });
+  $$('.rv').forEach(function (el) { el.classList.remove('rv'); el.classList.add('in'); });
   if (!reduce && 'IntersectionObserver' in window) try {
-    var vh = window.innerHeight;
-    var parts = $$('main > *').slice(1).filter(function (el) { return el.getBoundingClientRect().top > vh; });
-    if (parts.length) {
-      root2.classList.add('qm');
-      var fio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { fio.unobserve(e.target); e.target.classList.add('in'); } });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-      parts.forEach(function (el) { el.classList.add('qf'); fio.observe(el); });
-      var showAll = function () { parts.forEach(function (el) { el.classList.add('in'); }); };
+    var vh = window.innerHeight, items = [];
+    var groups = '.sxg, .hiw, .who, .pillars, .pers, .res, .wall, .blog, .faqs, .stats, .bento, .vs, .flow, .cards, .grid, .kpis, .shots, .cities, .list, .cs-grid, .grid3, .wlist, .svc, .ticks, .gets, .tsteps, .others, .svgrid, .tchips, .sp-for, .sp-pains, .sp-grid, .sp-steps, .proc, .fbox';
+    var below = function (el) { return el.getBoundingClientRect().top > vh * 0.98; };
+    var mark = function (el, d) { if (!below(el)) return; el.classList.add('mr'); if (d) el.style.setProperty('--md', d + 'ms'); items.push(el); };
+    var secs = $$('main section');
+    secs.slice(1).forEach(function (sec) {
+      if (sec.closest('.hero, .ph-hero')) return;
+      var box = sec.querySelector(':scope > .w') || sec;
+      $$(':scope > *', box).forEach(function (c) {
+        if (c.matches(groups) && c.children.length > 1) {
+          $$(':scope > *', c).forEach(function (k, i) { mark(k, Math.min(i, 3) * 50); });
+        } else { mark(c, 0); }
+      });
+    });
+    if (items.length) {
+      root2.classList.add('mm');
+      var show = function (el) { el.classList.add('mon'); };
+      var mio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { mio.unobserve(e.target); show(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      items.forEach(function (el) { mio.observe(el); });
+      // safety net: anything that is on screen gets shown, even if the observer misses it
+      var ticking = false;
+      var sweep = function () {
+        ticking = false;
+        var h = window.innerHeight;
+        items.forEach(function (el) { if (!el.classList.contains('mon') && el.getBoundingClientRect().top < h) show(el); });
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(sweep, 250); } }, { passive: true });
+      var showAll = function () { items.forEach(show); };
       window.addEventListener('beforeprint', showAll);
-      window.addEventListener('hashchange', showAll);
-      if (location.hash) showAll();
-      setTimeout(showAll, 4000); // safety net: nothing stays hidden
+      window.addEventListener('hashchange', function () { setTimeout(sweep, 50); });
+      if (location.hash) setTimeout(sweep, 400);
     }
-  } catch (err) { root2.classList.remove('qm'); $$('.qf').forEach(function (el) { el.classList.add('in'); }); }
+  } catch (err) { root2.classList.remove('mm'); $$('.mr').forEach(function (el) { el.classList.add('mon'); }); }
 })();
