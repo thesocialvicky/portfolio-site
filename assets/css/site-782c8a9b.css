@@ -1964,4 +1964,5 @@ header .btn{border-radius:6px}
 @media(hover:hover){.btn.ghost:hover{background:var(--pe)}}
 .hero h1 .hb{background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);color:#fff}
 
-@media (max-width:620px){.hero h1 .hb{background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0;white-space:normal}.hero h1{line-height:1.12}}
+/* ==== 24 Dec: phone hero highlight, gap between the two bronze blocks (user: "Add some gap", "Yes") ==== */
+@media (max-width:620px){.hero h1{line-height:1.5}.hero h1 .hb{padding:0 .14em;line-height:inherit}}
