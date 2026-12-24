@@ -1976,3 +1976,56 @@ header .logo .logo-img{height:44px!important}
 @media (max-width:980px){header .logo .logo-img{height:40px!important}}
 @media (max-width:620px){header .logo .logo-img{height:37px!important}}
 @media (max-width:380px){header .logo .logo-img{height:34px!important}}
+
+/* ==== 24 Dec: Automation work index as numbered rows (user: page "not looking good") ==== */
+.awlist{padding-top:56px}
+.awl{display:flex;flex-direction:column;margin-top:8px}
+.awr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+.awr:last-child{border-bottom:1px solid var(--line)}
+.awr-img{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#FBF6F0}
+.awr-img img{display:block;width:100%;height:auto;transition:transform var(--q-med,240ms) var(--q-ease,ease)}
+@media (hover:hover){.awr:hover .awr-img img{transform:scale(1.015)}}
+.awr-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.awr-n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#A06A45}
+.awr .tg{margin:0}
+.awr h3{font-size:28px;line-height:1.22;font-weight:500;letter-spacing:-.01em;margin:0 0 12px}
+.awr h3 a{color:var(--ink);text-decoration:none}
+@media (hover:hover){.awr h3 a:hover{color:#8A5532}}
+.awr .awr-d{margin:0;color:var(--ink2);font-size:16px;line-height:1.6;max-width:56ch}
+.awr .awr-res{margin:20px 0 0;padding:14px 18px;background:#FAF4EC;border-left:3px solid #B57A50;border-radius:0 4px 4px 0;font-weight:600;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.awr .awr-res.q{font-weight:500}
+.awr .awr-res span,.awr .awr-tools span{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:500;color:var(--ink2);margin-bottom:4px}
+.awr .awr-tools{margin:16px 0 0;font-size:14px;color:var(--ink)}
+.awr .awr-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px}
+@media (hover:hover){.awr .awr-more:hover{text-decoration-color:#B57A50}.awr .awr-more:hover svg{transform:translateX(2px)}}
+.awr .awr-more svg{transition:transform 150ms ease-out}
+@media (max-width:980px){.awr{gap:32px;padding:40px 0}.awr h3{font-size:24px}}
+@media (max-width:760px){.awlist{padding-top:36px}.awr{grid-template-columns:1fr;gap:18px;padding:30px 0}.awr h3{font-size:22px}.awr .awr-d{font-size:15px}.awr .awr-res{font-size:14.5px;padding:12px 14px}}
+/* "See more systems" cards on detail pages: keep the result full width */
+.aw .csc{display:flex;flex-direction:column}.aw .csc .res{width:100%;align-self:stretch}
+
+/* ==== 24 Dec: hero fixes from the Graphify comparison (user said yes) ==== */
+.hero{background:linear-gradient(90deg,rgba(138,85,50,.055) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(180deg,rgba(138,85,50,.055) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(180deg,#FFFFFF 0%,#F6E2CD 40%,#EBC7A4 80%,#FFFFFF 100%)!important}
+.hero .htrust{display:inline-flex;align-items:center;gap:10px;margin:0 auto 26px;padding:6px 14px 6px 6px;border:1px solid rgba(138,85,50,.22);border-radius:999px;background:rgba(255,255,255,.7);font-size:14px;font-weight:500;color:var(--ink)}
+.hero .htrust .ht-y{display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#B57A50 0%,#8A5532 100%);color:#fff;font-size:12.5px;font-weight:600}
+.hero .hfee{margin:14px 0 0;font-size:14px;font-weight:500;color:var(--ink2);text-align:center}
+.hero .hworks{margin:26px auto 0;text-align:center}
+.hero .hw-l{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink2);margin-bottom:10px}
+.hero .hworks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px}
+.hero .hworks li{display:flex;align-items:center}
+.hero .hworks img{width:22px;height:22px;object-fit:contain;filter:grayscale(1);opacity:.7}
+.hero .hworks .hw-m{font-size:13px;font-weight:600;color:var(--ink2)}
+@media (max-width:620px){.hero .htrust{font-size:12.5px;margin-bottom:18px;padding:5px 12px 5px 5px}.hero .htrust .ht-y{font-size:11.5px}.hero .hfee{margin-top:8px;font-size:13px}.hero .hworks{margin-top:18px}.hero .hworks ul{gap:14px}.hero .hworks img{width:20px;height:20px}}
+/* fixes 3 and 5: lighter headline, matched button pair with arrow */
+.hero h1{font-weight:600}
+.hero .ctas .btn.lg{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.hero .harr{transition:transform 150ms ease-out}
+@media (hover:hover){.hero .ctas .btn.lg:hover .harr{transform:translateX(3px)}}
+.hero .hlink.hbtn2{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:1px solid rgba(138,85,50,.35);border-radius:6px;background:rgba(255,255,255,.75);text-decoration:none;font-size:17px;transition:background-color 150ms ease-out,border-color 150ms ease-out}
+@media (hover:hover){.hero .hlink.hbtn2:hover{background:#fff;border-color:#8A5532}}
+.hero .ctas{gap:14px}
+@media (max-width:620px){.hero .ctas{gap:10px}.hero .hlink.hbtn2{width:100%;min-height:48px;font-size:15.5px}}
+
+/* phone: keep the trust pill on one line */
+.hero .htrust .ht-t{white-space:nowrap}
+@media (max-width:620px){.hero .htrust{max-width:100%;gap:8px}.hero .htrust .ht-w{display:none}}
