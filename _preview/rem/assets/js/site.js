@@ -194,7 +194,7 @@ li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.
       var v = e.target;
       if (e.isIntersecting) {
         if (!v.offsetWidth) return;
-        if (!v.dataset.ld) { var s = v.querySelector('source'); if (!s) return; s.src = s.dataset.src; v.load(); v.dataset.ld = '1'; }
+        if (!v.dataset.ld) { Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.src = s.dataset.src; }); v.load(); v.dataset.ld = '1'; }
         if (v.dataset.done) return;
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       } else if (!v.paused) v.pause();
