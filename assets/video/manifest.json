@@ -1,0 +1,222 @@
+{
+ "ad-to-sale-l": {
+  "w": 1280,
+  "h": 500,
+  "kb": 118
+ },
+ "ad-to-sale-p": {
+  "w": 720,
+  "h": 1000,
+  "kb": 132
+ },
+ "aw-affiliate-platform-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 89
+ },
+ "aw-affiliate-platform-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 115
+ },
+ "aw-ai-lead-scoring-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 85
+ },
+ "aw-ai-lead-scoring-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 109
+ },
+ "aw-ai-receptionist-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 81
+ },
+ "aw-ai-receptionist-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 102
+ },
+ "aw-content-research-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 68
+ },
+ "aw-content-research-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 86
+ },
+ "aw-multi-location-crm-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 91
+ },
+ "aw-multi-location-crm-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 118
+ },
+ "aw-permit-leads-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 83
+ },
+ "aw-permit-leads-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 106
+ },
+ "aw-recruiting-lead-sourcing-l": {
+  "w": 1280,
+  "h": 290,
+  "kb": 88
+ },
+ "aw-recruiting-lead-sourcing-p": {
+  "w": 720,
+  "h": 860,
+  "kb": 109
+ },
+ "cs-b2b-manufacturer-l": {
+  "w": 1280,
+  "h": 600,
+  "kb": 72
+ },
+ "cs-b2b-manufacturer-p": {
+  "w": 720,
+  "h": 820,
+  "kb": 78
+ },
+ "cs-digital-agency-leads-l": {
+  "w": 1280,
+  "h": 600,
+  "kb": 74
+ },
+ "cs-digital-agency-leads-p": {
+  "w": 720,
+  "h": 820,
+  "kb": 80
+ },
+ "cs-exam-coaching-whatsapp-l": {
+  "w": 1280,
+  "h": 600,
+  "kb": 73
+ },
+ "cs-exam-coaching-whatsapp-p": {
+  "w": 720,
+  "h": 820,
+  "kb": 82
+ },
+ "cs-group-travel-leads-l": {
+  "w": 1280,
+  "h": 516,
+  "kb": 76
+ },
+ "cs-group-travel-leads-p": {
+  "w": 720,
+  "h": 702,
+  "kb": 84
+ },
+ "cs-handbag-reseller-l": {
+  "w": 1280,
+  "h": 540,
+  "kb": 91
+ },
+ "cs-handbag-reseller-p": {
+  "w": 720,
+  "h": 726,
+  "kb": 104
+ },
+ "cs-interior-design-whatsapp-l": {
+  "w": 1280,
+  "h": 516,
+  "kb": 62
+ },
+ "cs-interior-design-whatsapp-p": {
+  "w": 720,
+  "h": 702,
+  "kb": 66
+ },
+ "cs-luxury-real-estate-delhi-ncr-l": {
+  "w": 1280,
+  "h": 600,
+  "kb": 71
+ },
+ "cs-luxury-real-estate-delhi-ncr-p": {
+  "w": 720,
+  "h": 820,
+  "kb": 79
+ },
+ "cs-online-education-funnel-l": {
+  "w": 1280,
+  "h": 612,
+  "kb": 95
+ },
+ "cs-online-education-funnel-p": {
+  "w": 720,
+  "h": 832,
+  "kb": 103
+ },
+ "tile-ad-x": {
+  "w": 800,
+  "h": 400,
+  "kb": 21
+ },
+ "tile-ad": {
+  "w": 800,
+  "h": 640,
+  "kb": 26
+ },
+ "tile-chat-s": {
+  "w": 480,
+  "h": 416,
+  "kb": 34
+ },
+ "tile-chat": {
+  "w": 800,
+  "h": 400,
+  "kb": 38
+ },
+ "tile-crm-s": {
+  "w": 480,
+  "h": 416,
+  "kb": 21
+ },
+ "tile-crm": {
+  "w": 800,
+  "h": 400,
+  "kb": 26
+ },
+ "tile-mail-s": {
+  "w": 480,
+  "h": 416,
+  "kb": 21
+ },
+ "tile-mail": {
+  "w": 800,
+  "h": 400,
+  "kb": 23
+ },
+ "tile-page-s": {
+  "w": 480,
+  "h": 416,
+  "kb": 19
+ },
+ "tile-page": {
+  "w": 800,
+  "h": 400,
+  "kb": 22
+ },
+ "tile-vid-s": {
+  "w": 480,
+  "h": 416,
+  "kb": 19
+ },
+ "tile-vid": {
+  "w": 800,
+  "h": 400,
+  "kb": 23
+ }
+}

@@ -180,3 +180,69 @@ function set(i){li.forEach(function(x){x.classList.toggle('on',x.dataset.i==i)})
 li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.i)});x.addEventListener('focusin',function(){set(x.dataset.i)})});})();
 /* header gets its white background once the page moves */
 (function(){var h=document.querySelector('header');if(!h)return;function f(){h.classList.toggle('scrolled',window.scrollY>8)}f();window.addEventListener('scroll',f,{passive:true});})();
+
+/* Motion clips: load and play only when on screen; still picture when motion is off or data saver is on. */
+(function () {
+  var vids = document.querySelectorAll('video.mv');
+  if (!vids.length) return;
+  var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]nomo\b/.test(location.search);
+  var save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save || !('IntersectionObserver' in window)) return;
+  Array.prototype.forEach.call(vids, function (v) { if (v.dataset.p0) v.poster = v.dataset.p0; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.offsetWidth) return;
+        if (!v.dataset.ld) { Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.src = s.dataset.src; }); v.load(); v.dataset.ld = '1'; }
+        if (v.dataset.done) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (!v.paused) v.pause();
+    });
+  }, {threshold: 0.4});
+  Array.prototype.forEach.call(vids, function (v) {
+    io.observe(v);
+    if (v.dataset.once) v.addEventListener('ended', function () { v.dataset.done = '1'; });
+  });
+})();
+
+/* Hero typing line: the phrase is fully there on load, then calmly retypes a few honest outcomes.
+   Off for reduced motion, data saver and ?nomo. Pauses when the hero is off screen or the tab is hidden. */
+(function () {
+  var el = document.querySelector('.hty[data-ty]');
+  if (!el) return;
+  var wrap = el.parentNode, h1 = el.closest('h1');
+  var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]nomo\b/.test(location.search);
+  var save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save) return;
+  var list = el.getAttribute('data-ty').split('|').map(function (t) { return t.replace('~', '\n'); });
+  function fit() {
+    var cur = el.textContent, max = 0;
+    wrap.style.minHeight = '';
+    for (var i = 0; i < list.length; i++) { el.textContent = list[i]; max = Math.max(max, wrap.offsetHeight); }
+    el.textContent = cur;
+    wrap.style.minHeight = max + 'px';
+  }
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
+  var idx = 0, seen = true, timer = null;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !timer) step(); }, { threshold: 0.1 }).observe(h1);
+  var state = 'hold', txt = list[0];
+  function sched(fn, ms) { timer = setTimeout(function () { timer = null; fn(); }, ms); }
+  function step() {
+    if (!seen || document.hidden) { timer = null; return; }
+    if (state === 'hold') { state = 'del'; h1.classList.add('hty-typing'); return sched(step, 40); }
+    if (state === 'del') {
+      if (txt.length) { txt = txt.slice(0, -1); el.textContent = txt; return sched(step, 26); }
+      idx = (idx + 1) % list.length; state = 'type'; return sched(step, 280);
+    }
+    if (state === 'type') {
+      var target = list[idx];
+      if (txt.length < target.length) { txt = target.slice(0, txt.length + 1); el.textContent = txt; return sched(step, 48 + Math.random() * 34); }
+      state = 'hold'; h1.classList.remove('hty-typing'); return sched(step, 2600);
+    }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !timer) step(); });
+  h1.classList.add('hty-on');
+  sched(step, 3200);
+})();

@@ -2029,3 +2029,66 @@ header .logo .logo-img{height:44px!important}
 /* phone: keep the trust pill on one line */
 .hero .htrust .ht-t{white-space:nowrap}
 @media (max-width:620px){.hero .htrust{max-width:100%;gap:8px}.hero .htrust .ht-w{display:none}}
+
+/* Remotion motion clips (tools/video). Decorative: the facts are in the page text too. */
+.mclip{margin:8px 0 28px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mclip video{display:block;width:100%;height:auto;background:#fff}
+.mclip .mv-p{display:none}
+.mclip-cs{margin:36px 0 0}
+@media (max-width:700px){.mclip .mv-l{display:none}.mclip .mv-p{display:block}.mclip{border-radius:12px}}
+.sx-v .sx-mv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:transparent}
+/* tile clips: the squarer version on narrow tiles (two-up tiles on phones and small tablets) */
+.sx-v:has(.sx-mv){container-type:size}
+.sx-v .sx-mv.sx-s,.sx-v .sx-mv.sx-x{display:none}
+@container (max-aspect-ratio: 3/2){.sx-v .sx-mv.sx-w:has(~ .sx-s){display:none}.sx-v .sx-mv.sx-s{display:block}}
+@container (min-aspect-ratio: 3/2){.sx-v .sx-mv.sx-w:has(~ .sx-x){display:none}.sx-v .sx-mv.sx-x{display:block}}
+@media (max-width:560px){.sx-v:has(.sx-mv){height:150px}.sx3 .sx-v:has(.sx-mv){height:170px}}
+
+/* ===== Polish pass, Dec 25: one heading style, aligned edges, steady tablet layout ===== */
+/* one heading weight across the whole site (the home hero keeps its own) */
+h1,h2{font-weight:500;letter-spacing:-.035em}
+.hero h1{font-weight:600}
+.fh,.fcity .fh{font-weight:600;letter-spacing:0}
+.founder h2,.final h2{font-weight:500}
+.band h3{font-weight:600;letter-spacing:-.02em}
+/* Real accounts: one column below laptop width, so nothing pokes out at the sides */
+@media (min-width:621px) and (max-width:1000px){
+ .zs-row{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:72px}
+ .zs-row.rv2 .zs-vis{order:0}
+ .zs-row .zs-lens,.zs-row.rv2 .zs-lens{left:auto;right:-6px}
+ .zs-vis:before,.zs-row.rv2 .zs-vis:before{inset:-14px -12px auto auto}
+ .zs-tx{max-width:640px}
+}
+/* the "See the work" links match the site's second button */
+.zs-lk.btn{background:rgba(255,255,255,.8);color:var(--ink);border:1px solid rgba(138,85,50,.35);border-radius:6px;height:48px;padding:0 24px;font-weight:600;gap:8px}
+.zs-lk.btn:hover{background:#fff;border-color:#8A5532;color:var(--ink)}
+.zs-note{text-align:left;max-width:640px}
+/* Tools I use: same header as every other section */
+.logos .hd{margin-bottom:0}
+/* questions line up with their heading */
+.faqs{margin:0;max-width:860px}
+/* footer: bottom links start at the same edge, city links sit closer */
+.fbot a{margin:0 18px 0 0}
+.fbot span:last-child a:last-child{margin-right:0}
+.fcity .fh{margin:0 0 14px;line-height:inherit}
+@media (hover:none),(max-width:760px){.fcity>div a{min-height:36px}}
+@media (max-width:620px){.fcity>div{gap:0 16px}}
+/* about me: on phones the empty photo box becomes a small monogram */
+@media (max-width:620px){
+ .founder .portrait{width:84px;height:84px!important;border-radius:50%}
+ .founder .portrait .mono{top:50%;transform:translateY(-50%);font-size:30px;opacity:.9;color:var(--brd)}
+}
+/* hero typing line */
+.hty{position:relative}
+.hty-w{display:block}
+.hty-c{display:inline-block;width:.06em;min-width:2px;height:.82em;margin-left:.1em;vertical-align:-.06em;background:var(--brd);border-radius:1px;opacity:0}
+.hty-on .hty-c{opacity:1;animation:htyb 1.05s steps(1) infinite}
+.hty-typing .hty-c{animation:none;opacity:1}
+@keyframes htyb{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hty-c{display:none}}
+.hd.sp + .faqs details{padding-left:0!important;padding-right:0!important}
+/* phones: every typed phrase sits on the same two lines, so the gap under the headline never changes */
+@media (max-width:620px){.hero h1 .hty{white-space:pre-line}}
+/* hero: keep a little air between the first line and the bronze block, so letters like the "p" in "spend" show whole */
+@media (min-width:621px){.hero h1 .hty-w{margin-top:.36em}}
+@media (min-width:1024px){.hero h1 .hty-w{margin-top:.17em}}
