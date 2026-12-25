@@ -215,7 +215,7 @@ li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.
   var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]nomo\b/.test(location.search);
   var save = navigator.connection && navigator.connection.saveData;
   if (reduce || save) return;
-  var list = el.getAttribute('data-ty').split('|');
+  var list = el.getAttribute('data-ty').split('|').map(function (t) { return t.replace('~', '\n'); });
   function fit() {
     var cur = el.textContent, max = 0;
     wrap.style.minHeight = '';
