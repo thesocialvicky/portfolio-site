@@ -2040,5 +2040,6 @@ header .logo .logo-img{height:44px!important}
 /* tile clips: the squarer version on narrow tiles (two-up tiles on phones and small tablets) */
 .sx-v:has(.sx-mv){container-type:size}
 .sx-v .sx-mv.sx-s,.sx-v .sx-mv.sx-x{display:none}
-@container (max-aspect-ratio: 9/5){.sx-v .sx-mv.sx-w:has(~ .sx-s){display:none}.sx-v .sx-mv.sx-s{display:block}}
+@container (max-aspect-ratio: 3/2){.sx-v .sx-mv.sx-w:has(~ .sx-s){display:none}.sx-v .sx-mv.sx-s{display:block}}
 @container (min-aspect-ratio: 3/2){.sx-v .sx-mv.sx-w:has(~ .sx-x){display:none}.sx-v .sx-mv.sx-x{display:block}}
+@media (max-width:560px){.sx-v:has(.sx-mv){height:150px}.sx3 .sx-v:has(.sx-mv){height:170px}}
