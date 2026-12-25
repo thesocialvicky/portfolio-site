@@ -2089,3 +2089,6 @@ h1,h2{font-weight:500;letter-spacing:-.035em}
 .hd.sp + .faqs details{padding-left:0!important;padding-right:0!important}
 /* phones: every typed phrase sits on the same two lines, so the gap under the headline never changes */
 @media (max-width:620px){.hero h1 .hty{white-space:pre-line}}
+/* hero: keep a little air between the first line and the bronze block, so letters like the "p" in "spend" show whole */
+@media (min-width:621px){.hero h1 .hty-w{margin-top:.36em}}
+@media (min-width:1024px){.hero h1 .hty-w{margin-top:.17em}}
