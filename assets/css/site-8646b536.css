@@ -2092,3 +2092,5 @@ h1,h2{font-weight:500;letter-spacing:-.035em}
 /* hero: keep a little air between the first line and the bronze block, so letters like the "p" in "spend" show whole */
 @media (min-width:621px){.hero h1 .hty-w{margin-top:.36em}}
 @media (min-width:1024px){.hero h1 .hty-w{margin-top:.17em}}
+/* automation work: many screenshots sit two to a row on wide screens */
+@media (min-width:900px){.shots.aw-shots.many{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}}
