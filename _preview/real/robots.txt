@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thesocialvicky.github.io/portfolio-site/sitemap.xml
