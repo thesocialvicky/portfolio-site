@@ -2146,3 +2146,4 @@ h1,h2{font-weight:500;letter-spacing:-.035em}
 .sols .hd .hn{margin-left:auto;margin-right:auto}
 @media (max-width:620px){.sols .hd{text-align:left}.stp-i,.stp-d{display:none}}
 .stp-v .sx-v .sx-mv{object-fit:contain!important}
+.sols .hd>*{margin-left:auto!important;margin-right:auto!important;text-align:center}@media (max-width:620px){.sols .hd>*{margin-left:0!important;text-align:left}}
