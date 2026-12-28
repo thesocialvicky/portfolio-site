@@ -2151,3 +2151,16 @@ h1,h2{font-weight:500;letter-spacing:-.035em}
  .hiwx .hiw-v .hv{display:block!important;opacity:1!important;position:static!important;transform:none!important;visibility:visible!important}
 }
 .hiw-v::before,.hiw-v::after,.hiwx::before,.hiwx::after{display:none!important}
+/* 28 Dec, coordinator review: one type size across tiles; email tile wide; AI video tile a slim full-width row */
+.sxg.sxr .sx h3{font-size:19px!important;line-height:1.3!important;letter-spacing:-.01em!important}
+.sxg.sxr .sx .sx-pr,.sxg.sxr .sx .sx-pr b{font-size:14px!important;line-height:1.45!important}
+@media (min-width:701px){
+ .sxg.sxr .sx4,.sxg.sxr .sx5{grid-column:1 / -1!important}
+ .sxg.sxr .sx4 .sx-real img{object-position:center 42%}
+ .sxg.sxr .sx5 a{flex-direction:row!important;align-items:center;justify-content:space-between;gap:24px}
+ .sxg.sxr .sx5 .sx-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;width:100%;padding:20px 24px!important}
+ .sxg.sxr .sx5 .sx-tx>*:not(.sx-go){grid-column:1}
+ .sxg.sxr .sx5 .sx-go{grid-column:2;grid-row:1 / span 3;white-space:nowrap}
+}
+.sxg.sxr .sx4 .sx-real img{object-position:center 50%!important}
+.sxg.sxr .sx .sx-pr b{display:inline!important;margin:0 3px 0 0!important}
