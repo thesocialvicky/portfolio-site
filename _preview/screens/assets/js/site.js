@@ -288,3 +288,10 @@ li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.
   if (window.ResizeObserver) { var ro = new ResizeObserver(fit); boxes.forEach(function (b) { ro.observe(b); }); }
   else window.addEventListener('resize', fit);
 })();
+/* 28 Dec: scale the workflow canvas to its box */
+(function () {
+  var w = document.querySelector('.gx-cv-wrap'); if (!w) return;
+  var c = w.querySelector('.gx-canvas');
+  function fit() { if (window.innerWidth <= 760) { c.style.removeProperty('--gs'); return; } c.style.setProperty('--gs', (w.clientWidth / 1150).toFixed(4)); }
+  fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(w); else window.addEventListener('resize', fit);
+})();
