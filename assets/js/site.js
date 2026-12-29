@@ -258,7 +258,13 @@ li.forEach(function(x){x.addEventListener('mouseenter',function(){set(x.dataset.
     es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add('mx-on'); io.unobserve(t); if (t.classList.contains('sxc-p')) setTimeout(function () { t.classList.add('mx-done'); }, 1400); if (t.classList.contains('jr')) setTimeout(function () { t.classList.add('mx-done'); }, 3200); } });
   }, { threshold: 0.35 });
   icons.forEach(function (s) { io.observe(s); });
-  document.querySelectorAll('.sxc-p, .sxs-m .sxw, .hw3-c, .gs-list, .jr').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.sxc-p, .sxs-m .sxw, .hw3-c, .gs-list, .jr, .mi-r').forEach(function (el) { io.observe(el); });
   /* never leave an icon or step half drawn: whatever has not played after a few seconds is shown as finished */
-  window.addEventListener('load', function () { setTimeout(function () { document.querySelectorAll('.mx-ico, .sxc-p, .sxs-m .sxw, .hw3-c, .gs-list, .jr').forEach(function (el) { if (!el.classList.contains('mx-on')) { el.classList.add('mx-on'); if (el.classList.contains('sxc-p')) el.classList.add('mx-done'); } }); }, 3500); });
+  window.addEventListener('load', function () { setTimeout(function () { document.querySelectorAll('.mx-ico, .sxc-p, .sxs-m .sxw, .hw3-c, .gs-list, .jr, .mi-r').forEach(function (el) { if (!el.classList.contains('mx-on')) { el.classList.add('mx-on'); if (el.classList.contains('sxc-p')) el.classList.add('mx-done'); } }); }, 3500); });
+})();
+
+/* Proof rows: open the first real screen on laptop, keep all closed on phone */
+(function () {
+  var d = document.querySelector('.mi-d'); if (!d) return;
+  if (window.matchMedia && window.matchMedia('(min-width: 721px)').matches) d.open = true;
 })();
